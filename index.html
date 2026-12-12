@@ -1049,12 +1049,12 @@ Amém.</p>
                 <button class="btn" type="button" id="neural-download">Baixar WAV</button>
                 <span class="dl-status" id="dl-size"></span>
               </div>
-              <p class="dl-status" id="dl-status" style="margin-top:8px">O arquivo inclui o batimento e as camadas ligadas, nos volumes atuais. O sino e as teclas são só ao vivo e não entram no arquivo.</p>
+              <p class="dl-status" id="dl-status" style="margin-top:8px">O arquivo inclui o que estiver ligado: o batimento, se o “Ouvir agora” estiver tocando, e as camadas ligadas, nos volumes atuais. Se nada estiver ligado, o arquivo traz o batimento nas regulagens atuais. O sino e as teclas são só ao vivo e não entram no arquivo.</p>
             </div>
 
             <div class="orb-wrap">
               <div class="orb-stage"><canvas id="neural-canvas" width="640" height="640" aria-label="Visualização das duas ondas e do batimento" role="img"></canvas></div>
-              <p class="orb-caption">As duas ondas — esquerda e direita — e, no centro, a pulsação lenta da diferença entre elas. Quando você aperta “Ouvir”, o círculo passa a pulsar no ritmo do batimento escolhido.</p>
+              <p class="orb-caption">As duas ondas — esquerda e direita — e, no centro, a pulsação lenta da diferença entre elas. Quando algum som está tocando, o círculo pulsa no ritmo do batimento escolhido.</p>
               <div class="neural-note" style="margin-top:6px;width:100%">
                 <strong>Como praticar:</strong> sente-se, coluna ereta, fones postos. Nos primeiros minutos, respire devagar e leve a atenção à base da coluna e às solas dos pés. Ao terminar, tire os fones, oriente-se no ambiente e só então levante. É o mesmo fechamento recomendado nas práticas de aterramento da Casa.
               </div>
@@ -1064,7 +1064,7 @@ Amém.</p>
           <div class="layers-grid">
             <div class="panel">
               <h4>Camadas de tom</h4>
-              <p>Cada som tem o seu botão: aperte para ligar, aperte de novo para desligar. Os sons se somam uns aos outros e ao batimento — ligue só o que quiser ouvir.</p>
+              <p>Cada som tem o seu botão: aperte para ligar, aperte de novo para desligar. Um botão liga só o som dele — o batimento de 7,83 Hz (ou o preset escolhido) só toca pelo botão “Ouvir agora”, lá em cima. Os sons se somam uns aos outros: ligue só o que quiser ouvir.</p>
 
               <h5>Frequências Solfeggio</h5>
               <p>Nove tons puros que podem tocar juntos, empilhados. As associações que circulam para cada número são modernas, da literatura de sons de bem-estar — aqui elas entram como timbre, sem promessa de efeito.</p>
@@ -1192,7 +1192,7 @@ Amém.</p>
 
             <div class="panel">
               <h4>Sino tibetano</h4>
-              <p>Uma pancada de sino sintetizada na hora, com harmônicos inarmônicos e decaimento longo. Funciona com o gerador ligado ou sozinho.</p>
+              <p>Uma pancada de sino sintetizada na hora, com harmônicos inarmônicos e decaimento longo. Funciona sozinho ou junto com os outros sons.</p>
               <div class="panel-actions">
                 <button class="btn" type="button" id="bowl-strike">Tocar o sino</button>
                 <button class="tgl" type="button" id="bowl-auto" aria-pressed="false">Repetir a cada 10 segundos</button>
@@ -1205,7 +1205,7 @@ Amém.</p>
 
             <div class="panel wide">
               <h4>Teclas binaurais</h4>
-              <p>Segure uma tecla: a nota toca no ouvido esquerdo e a mesma nota mais o batimento escolhido toca no direito. Funciona com o gerador ligado ou sozinho — precisa de fones para perceber a diferença.</p>
+              <p>Segure uma tecla: a nota toca no ouvido esquerdo e a mesma nota mais o batimento escolhido toca no direito. Funciona sozinho ou junto com os outros sons — precisa de fones para perceber a diferença.</p>
               <div class="keys" id="binaural-keys" role="group" aria-label="Teclas binaurais, de dó a dó"></div>
             </div>
           </div>
@@ -1446,8 +1446,9 @@ Amém.</p>
         var mode = 'binaural'; // 'binaural' | 'iso'
         var timerMinutes = 0;
         var audioCtx = null, master = null, refs = null;
-        var playing = false;
-        var startedAt = 0, timerInt = null, rafId = null;
+        var playing = false; // motor de áudio rodando (base e/ou camadas)
+        var baseOn = false;  // batimento base: só liga pelo botão "Ouvir agora"
+        var startedAt = 0, timerInt = null, timerStartedAt = 0, rafId = null;
         var SOLF_FREQS = [174, 285, 396, 417, 528, 639, 741, 852, 963];
         var solfActive = [];
         var harmState = { fifth: false, oct: false, third: false };
@@ -1466,7 +1467,7 @@ Amém.</p>
 
         function readSettings() {
           return {
-            carrier: carrier(), beat: beat(), vol: vol(), mode: mode,
+            carrier: carrier(), beat: beat(), vol: vol(), mode: mode, base: baseOn,
             solf: solfActive.slice(), solfVol: sliderVal(solfVolEl),
             harm: { fifth: harmState.fifth, oct: harmState.oct, third: harmState.third },
             pink: sliderVal(pinkEl), brown: sliderVal(brownEl), drone: sliderVal(droneEl),
@@ -1525,8 +1526,10 @@ Amém.</p>
             reg(src); r.startables.push(src); return src;
           }
 
-          // base: binaural ou isocrônico
-          r.baseGain = gn(s.vol * 0.22);
+          // base: binaural ou isocrônico — só soa se estiver ligada (s.base);
+          // desligada, nasce com ganho zero e as camadas tocam sozinhas
+          var baseLevel = s.base ? s.vol * 0.22 : 0;
+          r.baseGain = gn(baseLevel);
           r.baseGain.connect(dest);
           if (s.mode === 'binaural') {
             var merger = ctx.createChannelMerger(2); reg(merger);
@@ -1537,10 +1540,10 @@ Amém.</p>
             merger.connect(r.baseGain);
           } else {
             r.oscL = osc('sine', s.carrier);
-            r.isoGain = gn(s.vol * 0.22);
+            r.isoGain = gn(baseLevel);
             r.lfo = osc('square', s.beat);
-            r.isoLfoGain = gn(s.vol * 0.22);
-            r.isoOffset = ctx.createConstantSource(); r.isoOffset.offset.value = s.vol * 0.22;
+            r.isoLfoGain = gn(baseLevel);
+            r.isoOffset = ctx.createConstantSource(); r.isoOffset.offset.value = baseLevel;
             reg(r.isoOffset); r.startables.push(r.isoOffset);
             r.lfo.connect(r.isoLfoGain); r.isoLfoGain.connect(r.isoGain.gain);
             r.isoOffset.connect(r.isoGain.gain);
@@ -1644,12 +1647,12 @@ Amém.</p>
           if (mode === 'binaural' && refs.oscR) refs.oscR.frequency.setTargetAtTime(c + b, t, 0.05);
           if (mode === 'iso') {
             if (refs.lfo) refs.lfo.frequency.setTargetAtTime(b, t, 0.05);
-            var g = vol() * 0.22;
+            var g = baseOn ? vol() * 0.22 : 0;
             if (refs.isoGain) refs.isoGain.gain.setTargetAtTime(g, t, 0.05);
             if (refs.isoLfoGain) refs.isoLfoGain.gain.setTargetAtTime(g, t, 0.05);
             if (refs.isoOffset) refs.isoOffset.offset.setTargetAtTime(g, t, 0.05);
           }
-          if (refs.baseGain) refs.baseGain.gain.setTargetAtTime(vol() * 0.22, t, 0.05);
+          if (refs.baseGain) refs.baseGain.gain.setTargetAtTime(baseOn ? vol() * 0.22 : 0, t, 0.05);
           Object.keys(refs.harm).forEach(function (k) {
             var h = refs.harm[k];
             h.osc.frequency.setTargetAtTime(c * h.ratio, t, 0.05);
@@ -1728,17 +1731,34 @@ Amém.</p>
           if (autoInt) { clearInterval(autoInt); autoInt = null; }
         }
 
-        // ---------- tocar / parar ----------
-        function startAudio() {
+        // ---------- motor / base / camadas ----------
+        // Cada botão controla só o seu som: o batimento base só liga pelo
+        // "Ouvir agora" e cada camada liga e desliga por si. O motor roda
+        // enquanto houver pelo menos um som ligado e para quando tudo apaga.
+        function anyLayerOn() {
+          return solfActive.length > 0 || harmState.fifth || harmState.oct || harmState.third ||
+            omOn || pulse40On ||
+            parseInt(pinkEl.value, 10) > 0 || parseInt(brownEl.value, 10) > 0 ||
+            parseInt(droneEl.value, 10) > 0 || parseInt(breathVolEl.value, 10) > 0 ||
+            parseInt(bilatVolEl.value, 10) > 0;
+        }
+        function refreshPlayBtn() {
+          playLabel.textContent = baseOn ? 'Pausar' : 'Ouvir agora';
+          playIco.textContent = baseOn ? '❚❚' : '▶';
+        }
+        function refreshStatus() {
+          if (baseOn) statusEl.textContent = mode === 'binaural' ? 'Tocando · binaural' : 'Tocando · isocrônico';
+          else if (playing) statusEl.textContent = 'Tocando · camadas';
+          else statusEl.textContent = '';
+        }
+        function startEngine() {
           var ctx = ensureCtx();
           refs = buildGraph(ctx, master, readSettings());
           refs.startables.forEach(function (n) { n.start(); });
           playing = true; startedAt = Date.now();
-          playLabel.textContent = 'Pausar'; playIco.textContent = '❚❚';
-          statusEl.textContent = mode === 'binaural' ? 'Tocando · binaural' : 'Tocando · isocrônico';
-          startTimer(); draw(); startAutoLevels();
+          refreshStatus(); draw(); startAutoLevels();
         }
-        function stopAudio(updateUi) {
+        function stopEngine() {
           if (refs) {
             refs.startables.forEach(function (n) { try { n.stop(); } catch (e) {} });
             refs.nodes.forEach(function (n) { try { n.disconnect(); } catch (e) {} });
@@ -1747,30 +1767,63 @@ Amém.</p>
           playing = false;
           stopAutoLevels();
           if (timerInt) { clearInterval(timerInt); timerInt = null; }
-          if (rafId) { cancelAnimationFrame(rafId); rafId = null; drawIdle(); }
-          if (updateUi !== false) {
-            playLabel.textContent = 'Ouvir agora'; playIco.textContent = '▶';
-            statusEl.textContent = ''; timerEl.textContent = '';
+          timerEl.textContent = '';
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          drawIdle(); refreshStatus();
+        }
+        function syncEngine() {
+          if (baseOn || anyLayerOn()) { if (!playing) startEngine(); }
+          else if (playing) stopEngine();
+        }
+        function stopEverything() {
+          baseOn = false; refreshPlayBtn();
+          solfActive = [];
+          harmState.fifth = harmState.oct = harmState.third = false;
+          omOn = false; pulse40On = false;
+          [['pink', pinkEl, 'pink-vol-out'], ['brown', brownEl, 'brown-vol-out'],
+           ['drone', droneEl, 'drone-vol-out'], ['breath', breathVolEl, 'breath-vol-out'],
+           ['bilat', bilatVolEl, 'bilat-vol-out']].forEach(function (cfg) {
+            var cur = parseInt(cfg[1].value, 10);
+            if (cur > 0) layerSavedVol[cfg[0]] = cur;
+            cfg[1].value = 0;
+            document.getElementById(cfg[2]).textContent = '0%';
+          });
+          document.querySelectorAll('.solf-tgl').forEach(function (btn) {
+            btn.classList.remove('active'); btn.setAttribute('aria-pressed', 'false');
+          });
+          ['harm-15', 'harm-2', 'harm-3', 'om-toggle', 'pulse40-toggle',
+           'pink-toggle', 'brown-toggle', 'drone-toggle', 'breath-toggle', 'bilat-toggle'].forEach(function (id) {
+            var btn = document.getElementById(id);
+            btn.classList.remove('active'); btn.setAttribute('aria-pressed', 'false');
+          });
+          if (bowlAutoOn) {
+            bowlAutoOn = false;
+            if (bowlInt) { clearInterval(bowlInt); bowlInt = null; }
+            var bb = document.getElementById('bowl-auto');
+            bb.classList.remove('active'); bb.setAttribute('aria-pressed', 'false');
           }
+          stopEngine();
         }
         function startTimer() {
-          if (timerInt) clearInterval(timerInt);
-          timerEl.textContent = timerMinutes ? ('Restam ' + timerMinutes + ':00') : '';
-          if (!timerMinutes) return;
+          if (timerInt) { clearInterval(timerInt); timerInt = null; }
+          if (!timerMinutes) { timerEl.textContent = ''; return; }
+          timerStartedAt = Date.now();
+          timerEl.textContent = 'Restam ' + timerMinutes + ':00';
           timerInt = setInterval(function () {
-            var elapsed = (Date.now() - startedAt) / 1000;
-            var remain = Math.max(0, timerMinutes * 60 - elapsed);
+            var remain = Math.max(0, timerMinutes * 60 - (Date.now() - timerStartedAt) / 1000);
             var mm = Math.floor(remain / 60), ss = Math.floor(remain % 60);
             timerEl.textContent = 'Restam ' + mm + ':' + (ss < 10 ? '0' : '') + ss;
-            if (remain <= 0) { stopAudio(true); statusEl.textContent = 'Sessão encerrada pelo temporizador.'; }
+            if (remain <= 0) { stopEverything(); statusEl.textContent = 'Sessão encerrada pelo temporizador.'; }
           }, 500);
         }
         playBtn.addEventListener('click', function () {
-          if (playing) stopAudio(true); else startAudio();
+          baseOn = !baseOn;
+          refreshPlayBtn();
+          syncEngine();
+          applyLive(); // sobe/desce o ganho da base se o motor já estava rodando
+          refreshStatus();
+          if (baseOn) startTimer();
         });
-        // ligar qualquer camada com o gerador parado parte o motor na hora,
-        // para o som começar sem precisar apertar "Ouvir" antes
-        function ensurePlaying() { if (!playing) startAudio(); }
 
         // ---------- sino tibetano sintetizado ----------
         function strikeBowl() {
@@ -1902,7 +1955,17 @@ Amém.</p>
             ? 'Binaural precisa de fones. É o modo do estudo de 7,83 Hz.'
             : 'Isocrônico dispensa fones: um único tom liga e desliga no ritmo do batimento.';
           refreshLabels();
-          if (playing) { stopAudio(false); startAudio(); }
+          if (playing) {
+            var oldRefs = refs;
+            refs = buildGraph(audioCtx, master, readSettings());
+            refs.startables.forEach(function (n) { n.start(); });
+            if (oldRefs) {
+              oldRefs.startables.forEach(function (n) { try { n.stop(); } catch (e) {} });
+              oldRefs.nodes.forEach(function (n) { try { n.disconnect(); } catch (e) {} });
+            }
+            startedAt = Date.now();
+          }
+          refreshStatus();
         }
         modeBinBtn.addEventListener('click', function () { setMode('binaural'); });
         modeIsoBtn.addEventListener('click', function () { setMode('iso'); });
@@ -1920,8 +1983,7 @@ Amém.</p>
           var out = document.getElementById(outId);
           el.addEventListener('input', function () {
             if (out) out.textContent = el.value + '%';
-            // camada ligada + volume acima de zero: o som tem de começar
-            if (isOn && isOn() && parseInt(el.value, 10) > 0) ensurePlaying();
+            if (isOn && isOn()) syncEngine();
             if (apply) apply();
           });
         }
@@ -1943,16 +2005,16 @@ Amém.</p>
               el.value = 0;
             } else {
               el.value = layerSavedVol[key] > 0 ? layerSavedVol[key] : 40;
-              ensurePlaying();
             }
             if (out) out.textContent = el.value + '%';
             syncBtn();
+            syncEngine();
             if (apply) apply();
           });
           el.addEventListener('input', function () {
             if (out) out.textContent = el.value + '%';
             syncBtn();
-            if (parseInt(el.value, 10) > 0) ensurePlaying();
+            syncEngine();
             if (apply) apply();
           });
           syncBtn();
@@ -1965,7 +2027,7 @@ Amém.</p>
             var on = idx < 0;
             btn.classList.toggle('active', on);
             btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-            if (on) ensurePlaying();
+            syncEngine();
             applySolf();
           });
         });
@@ -1976,7 +2038,7 @@ Amém.</p>
             harmState[pair[1]] = !harmState[pair[1]];
             btn.classList.toggle('active', harmState[pair[1]]);
             btn.setAttribute('aria-pressed', harmState[pair[1]] ? 'true' : 'false');
-            if (harmState[pair[1]]) ensurePlaying();
+            syncEngine();
             applyLive();
           });
         });
@@ -1984,7 +2046,7 @@ Amém.</p>
           omOn = !omOn;
           this.classList.toggle('active', omOn);
           this.setAttribute('aria-pressed', omOn ? 'true' : 'false');
-          if (omOn) ensurePlaying();
+          syncEngine();
           applyOm();
         });
         wireVolume(omVolEl, 'om-vol-out', applyOm, function () { return omOn; });
@@ -2023,7 +2085,7 @@ Amém.</p>
           pulse40On = !pulse40On;
           this.classList.toggle('active', pulse40On);
           this.setAttribute('aria-pressed', pulse40On ? 'true' : 'false');
-          if (pulse40On) ensurePlaying();
+          syncEngine();
           applyPulse40();
         });
         wireVolume(pulse40VolEl, 'pulse40-vol-out', applyPulse40, function () { return pulse40On; });
@@ -2116,6 +2178,9 @@ Amém.</p>
           var dur = durMin * 60;
           var sr = parseInt(dlSrEl.value, 10);
           var s = readSettings();
+          // o arquivo é o que se ouve: a base só entra se estiver ligada;
+          // se nada estiver ligado, traz o batimento nas regulagens atuais
+          s.base = baseOn || !anyLayerOn();
           dlBtn.disabled = true;
           dlStatus.textContent = 'Gerando o arquivo… sessões longas podem levar um instante.';
           var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
