@@ -1003,8 +1003,8 @@ Amém.</p>
               </div>
 
               <div class="ctl">
-                <label for="neural-vol">Volume <output id="vol-out">35%</output></label>
-                <input type="range" id="neural-vol" min="0" max="100" step="1" value="35" />
+                <label for="neural-vol">Volume do batimento (7,83 Hz) <output id="vol-out">50%</output></label>
+                <input type="range" id="neural-vol" min="0" max="100" step="1" value="50" />
               </div>
 
               <div class="ctl">
@@ -1054,7 +1054,7 @@ Amém.</p>
 
             <div class="orb-wrap">
               <div class="orb-stage"><canvas id="neural-canvas" width="640" height="640" aria-label="Visualização das duas ondas e do batimento" role="img"></canvas></div>
-              <p class="orb-caption">As duas ondas — esquerda e direita — e, no centro, a pulsação lenta da diferença entre elas. Quando algum som está tocando, o círculo pulsa no ritmo do batimento escolhido.</p>
+              <p class="orb-caption">As duas ondas — esquerda e direita — e, no centro, a pulsação lenta da diferença entre elas. O círculo só pulsa quando o batimento (7,83 Hz ou o preset escolhido) está ligado pelo botão “Ouvir agora”; com as camadas sozinhas, ele fica em repouso.</p>
               <div class="neural-note" style="margin-top:6px;width:100%">
                 <strong>Como praticar:</strong> sente-se, coluna ereta, fones postos. Nos primeiros minutos, respire devagar e leve a atenção à base da coluna e às solas dos pés. Ao terminar, tire os fones, oriente-se no ambiente e só então levante. É o mesmo fechamento recomendado nas práticas de aterramento da Casa.
               </div>
@@ -1458,6 +1458,10 @@ Amém.</p>
         var layerSavedVol = { pink: 40, brown: 40, drone: 40, breath: 50, bilat: 50 };
         var autoMul = { pink: 1, brown: 1, drone: 1 };
         var autoInt = null, bowlInt = null;
+        // escala de ganho do batimento base — e dos harmônicos, que o acompanham
+        // pelo mesmo slider: o tom grave do portador (~200 Hz) precisa de mais
+        // amplitude para ter presença comparável à de um tom de camada mais agudo
+        var BASE_SCALE = 0.4;
 
         function fmt(n, d) { return n.toFixed(d == null ? 2 : d).replace('.', ','); }
         function carrier() { return parseFloat(carrierEl.value); }
@@ -1528,7 +1532,7 @@ Amém.</p>
 
           // base: binaural ou isocrônico — só soa se estiver ligada (s.base);
           // desligada, nasce com ganho zero e as camadas tocam sozinhas
-          var baseLevel = s.base ? s.vol * 0.22 : 0;
+          var baseLevel = s.base ? s.vol * BASE_SCALE : 0;
           r.baseGain = gn(baseLevel);
           r.baseGain.connect(dest);
           if (s.mode === 'binaural') {
@@ -1563,7 +1567,7 @@ Amém.</p>
           // harmônicos do portador
           [[1.5, 'fifth', 0.30], [2, 'oct', 0.22], [3, 'third', 0.14]].forEach(function (h) {
             var o = osc('sine', s.carrier * h[0]);
-            var g = gn(s.harm[h[1]] ? h[2] * s.vol * 0.22 : 0);
+            var g = gn(s.harm[h[1]] ? h[2] * s.vol * BASE_SCALE : 0);
             o.connect(g); g.connect(dest);
             r.harm[h[1]] = { osc: o, gain: g, ratio: h[0], rel: h[2] };
           });
@@ -1647,16 +1651,16 @@ Amém.</p>
           if (mode === 'binaural' && refs.oscR) refs.oscR.frequency.setTargetAtTime(c + b, t, 0.05);
           if (mode === 'iso') {
             if (refs.lfo) refs.lfo.frequency.setTargetAtTime(b, t, 0.05);
-            var g = baseOn ? vol() * 0.22 : 0;
+            var g = baseOn ? vol() * BASE_SCALE : 0;
             if (refs.isoGain) refs.isoGain.gain.setTargetAtTime(g, t, 0.05);
             if (refs.isoLfoGain) refs.isoLfoGain.gain.setTargetAtTime(g, t, 0.05);
             if (refs.isoOffset) refs.isoOffset.offset.setTargetAtTime(g, t, 0.05);
           }
-          if (refs.baseGain) refs.baseGain.gain.setTargetAtTime(baseOn ? vol() * 0.22 : 0, t, 0.05);
+          if (refs.baseGain) refs.baseGain.gain.setTargetAtTime(baseOn ? vol() * BASE_SCALE : 0, t, 0.05);
           Object.keys(refs.harm).forEach(function (k) {
             var h = refs.harm[k];
             h.osc.frequency.setTargetAtTime(c * h.ratio, t, 0.05);
-            h.gain.gain.setTargetAtTime(harmState[k] ? h.rel * vol() * 0.22 : 0, t, 0.05);
+            h.gain.gain.setTargetAtTime(harmState[k] ? h.rel * vol() * BASE_SCALE : 0, t, 0.05);
           });
           refs.droneOscs.forEach(function (d) {
             d.osc.frequency.setTargetAtTime(c * d.ratio, t, 0.05);
@@ -1756,7 +1760,7 @@ Amém.</p>
           refs = buildGraph(ctx, master, readSettings());
           refs.startables.forEach(function (n) { n.start(); });
           playing = true; startedAt = Date.now();
-          refreshStatus(); draw(); startAutoLevels();
+          refreshStatus(); syncViz(); startAutoLevels();
         }
         function stopEngine() {
           if (refs) {
@@ -1822,6 +1826,7 @@ Amém.</p>
           syncEngine();
           applyLive(); // sobe/desce o ganho da base se o motor já estava rodando
           refreshStatus();
+          syncViz(); // o círculo só pulsa com o batimento ligado
           if (baseOn) startTimer();
         });
 
@@ -2092,6 +2097,17 @@ Amém.</p>
         wireVolume(bowlVolEl, 'bowl-vol-out', null);
 
         // ---------- visualização ----------
+        // O círculo com o valor do batimento só pulsa enquanto o batimento
+        // base está ligado; com camadas sozinhas, fica em repouso — a imagem
+        // do 7,83 Hz não pisca por causa de outro som.
+        function syncViz() {
+          if (baseOn && playing) {
+            if (!rafId) draw();
+          } else {
+            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+            drawIdle();
+          }
+        }
         function drawIdle() {
           if (!ctx2d) return;
           var W = canvas.width, H = canvas.height;
@@ -2104,7 +2120,7 @@ Amém.</p>
           ctx2d.fillText(fmt(beat()) + ' Hz', W/2, H/2);
         }
         function draw() {
-          if (!ctx2d || !playing) return;
+          if (!ctx2d || !playing || !baseOn) { rafId = null; return; }
           var W = canvas.width, H = canvas.height;
           var t = (Date.now() - startedAt) / 1000;
           var b = beat();
@@ -2213,7 +2229,7 @@ Amém.</p>
 
         document.addEventListener('visibilitychange', function () {
           // mantém o áudio; apenas redesenha ao voltar
-          if (!document.hidden && playing && !rafId) draw();
+          if (!document.hidden && baseOn && playing && !rafId) draw();
         });
       })();
     </script>
