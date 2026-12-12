@@ -281,6 +281,44 @@
       .neural-note strong{color:var(--ink)}
       .dl-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
       .dl-status{font-size:.88rem;color:var(--ink-soft)}
+      .ctl-row{display:flex;gap:10px;align-items:center}
+      .ctl-row input[type="range"]{flex:1;min-width:0}
+      .ctl input[type="number"], .panel input[type="number"]{
+        font-family:inherit;font-size:.95rem;width:96px;padding:8px 10px;border-radius:8px;
+        border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+      }
+      .layers-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+      @media (max-width:820px){ .layers-grid{grid-template-columns:1fr} }
+      .panel{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:20px}
+      .panel.wide{grid-column:1 / -1}
+      .panel h4{font-family:"Marcellus",serif;font-weight:400;font-size:1.2rem;margin:0 0 6px}
+      .panel h5{font-family:"Spectral SC",serif;font-weight:400;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:20px 0 4px}
+      .panel h5:first-of-type{margin-top:10px}
+      .panel p{margin:0;color:var(--ink-soft);font-size:.93rem}
+      .panel .ctl{margin-top:12px}
+      .tgl-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+      .tgl{
+        font-family:inherit;font-size:.92rem;cursor:pointer;border-radius:999px;
+        border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);
+        padding:8px 14px;min-height:40px;line-height:1.2;
+      }
+      .tgl:hover{border-color:var(--gold)}
+      .tgl.active{background:var(--gold);border-color:var(--gold);color:#fff8ea}
+      .panel-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+      .keys{display:flex;gap:4px;margin-top:14px}
+      .key{
+        flex:1 1 0;min-width:0;height:118px;border-radius:0 0 8px 8px;cursor:pointer;
+        border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-soft);
+        font-family:inherit;font-size:.72rem;display:flex;align-items:flex-end;justify-content:center;
+        padding:0 1px 8px;touch-action:none;-webkit-user-select:none;user-select:none;
+      }
+      .key.black{background:var(--ink);color:var(--bg);height:82px;flex:.72 1 0}
+      .key.on{background:var(--gold);border-color:var(--gold);color:#fff8ea}
+      .dl-row select{
+        font-family:inherit;font-size:.95rem;padding:9px 10px;border-radius:8px;
+        border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);min-height:44px;
+      }
+      .dl-row label{font-size:.9rem;color:var(--ink-soft);display:inline-flex;gap:8px;align-items:center}
 
       /* ---------- livro / epub ---------- */
       .book-panel{
@@ -957,7 +995,11 @@ Amém.</p>
 
               <div class="ctl">
                 <label for="beat">Batimento — diferença entre os ouvidos <output id="beat-out">7,83 Hz</output></label>
-                <input type="range" id="beat" min="0.5" max="40" step="0.01" value="7.83" />
+                <div class="ctl-row">
+                  <input type="range" id="beat" min="0.1" max="100" step="0.01" value="7.83" />
+                  <input type="number" id="beat-num" min="0.1" max="100" step="0.01" value="7.83" aria-label="Batimento exato em Hz" />
+                </div>
+                <p style="margin:2px 0 0;font-size:.84rem;color:var(--ink-faint)">De 0,1 a 100 Hz. Use o campo numérico para o valor exato.</p>
               </div>
 
               <div class="ctl">
@@ -990,9 +1032,24 @@ Amém.</p>
               </div>
 
               <div class="dl-row">
-                <button class="btn" type="button" id="neural-download">Baixar WAV de 1 minuto para repetir</button>
-                <span class="dl-status" id="dl-status">Arquivo em loop: repita no seu tocador para sessões longas.</span>
+                <label>Duração
+                  <select id="dl-dur">
+                    <option value="1" selected>1 min</option>
+                    <option value="5">5 min</option>
+                    <option value="10">10 min</option>
+                    <option value="15">15 min</option>
+                  </select>
+                </label>
+                <label>Taxa
+                  <select id="dl-sr">
+                    <option value="22050">22050 Hz</option>
+                    <option value="44100" selected>44100 Hz</option>
+                  </select>
+                </label>
+                <button class="btn" type="button" id="neural-download">Baixar WAV</button>
+                <span class="dl-status" id="dl-size"></span>
               </div>
+              <p class="dl-status" id="dl-status" style="margin-top:8px">O arquivo inclui o batimento e as camadas ligadas, nos volumes atuais. O sino e as teclas são só ao vivo e não entram no arquivo.</p>
             </div>
 
             <div class="orb-wrap">
@@ -1001,6 +1058,130 @@ Amém.</p>
               <div class="neural-note" style="margin-top:6px;width:100%">
                 <strong>Como praticar:</strong> sente-se, coluna ereta, fones postos. Nos primeiros minutos, respire devagar e leve a atenção à base da coluna e às solas dos pés. Ao terminar, tire os fones, oriente-se no ambiente e só então levante. É o mesmo fechamento recomendado nas práticas de aterramento da Casa.
               </div>
+            </div>
+          </div>
+
+          <div class="layers-grid">
+            <div class="panel">
+              <h4>Camadas de tom</h4>
+              <p>Tons que se somam ao batimento quando você aperta “Ouvir”. Ligue só o que quiser ouvir.</p>
+
+              <h5>Frequências Solfeggio</h5>
+              <p>Nove tons puros que podem tocar juntos, empilhados. As associações que circulam para cada número são modernas, da literatura de sons de bem-estar — aqui elas entram como timbre, sem promessa de efeito.</p>
+              <div class="tgl-grid" role="group" aria-label="Frequências Solfeggio">
+                <button class="tgl solf-tgl" type="button" data-freq="174" aria-pressed="false">174 Hz</button>
+                <button class="tgl solf-tgl" type="button" data-freq="285" aria-pressed="false">285 Hz</button>
+                <button class="tgl solf-tgl" type="button" data-freq="396" aria-pressed="false">396 Hz</button>
+                <button class="tgl solf-tgl" type="button" data-freq="417" aria-pressed="false">417 Hz</button>
+                <button class="tgl solf-tgl" type="button" data-freq="528" aria-pressed="false">528 Hz</button>
+                <button class="tgl solf-tgl" type="button" data-freq="639" aria-pressed="false">639 Hz</button>
+                <button class="tgl solf-tgl" type="button" data-freq="741" aria-pressed="false">741 Hz</button>
+                <button class="tgl solf-tgl" type="button" data-freq="852" aria-pressed="false">852 Hz</button>
+                <button class="tgl solf-tgl" type="button" data-freq="963" aria-pressed="false">963 Hz</button>
+              </div>
+              <div class="ctl">
+                <label for="solf-vol">Volume da camada Solfeggio <output id="solf-vol-out">50%</output></label>
+                <input type="range" id="solf-vol" min="0" max="100" step="1" value="50" />
+              </div>
+
+              <h5>Harmônicos do portador</h5>
+              <p>Notas da série harmônica acima do tom base. Acompanham o portador quando você o move.</p>
+              <div class="tgl-grid" role="group" aria-label="Harmônicos do portador">
+                <button class="tgl" type="button" id="harm-15" aria-pressed="false">Quinta · ×1,5</button>
+                <button class="tgl" type="button" id="harm-2" aria-pressed="false">Oitava · ×2</button>
+                <button class="tgl" type="button" id="harm-3" aria-pressed="false">Triplo · ×3</button>
+              </div>
+
+              <h5>Tom Om</h5>
+              <p>136,1 Hz com seus harmônicos: um bordão grave e estável por baixo de tudo.</p>
+              <div class="tgl-grid">
+                <button class="tgl" type="button" id="om-toggle" aria-pressed="false">Ligar o tom Om</button>
+              </div>
+              <div class="ctl">
+                <label for="om-vol">Volume do tom Om <output id="om-vol-out">50%</output></label>
+                <input type="range" id="om-vol" min="0" max="100" step="1" value="50" />
+              </div>
+            </div>
+
+            <div class="panel">
+              <h4>Ambientes</h4>
+              <p>Fundos sonoros contínuos. Volume em zero desliga a camada.</p>
+
+              <div class="ctl">
+                <label for="pink-vol">Ruído rosa — como chuva suave <output id="pink-vol-out">0%</output></label>
+                <input type="range" id="pink-vol" min="0" max="100" step="1" value="0" />
+              </div>
+              <div class="ctl">
+                <label for="brown-vol">Ruído marrom — grave, como vento distante <output id="brown-vol-out">0%</output></label>
+                <input type="range" id="brown-vol" min="0" max="100" step="1" value="0" />
+              </div>
+              <div class="ctl">
+                <label for="drone-vol">Drone harmônico — acorde grave que respira devagar <output id="drone-vol-out">0%</output></label>
+                <input type="range" id="drone-vol" min="0" max="100" step="1" value="0" />
+              </div>
+
+              <h5>Níveis automáticos</h5>
+              <p>De tempos em tempos, o volume das camadas de ambiente ligadas sobe e desce sozinho, sem você mexer.</p>
+              <div class="panel-actions">
+                <button class="tgl" type="button" id="auto-toggle" aria-pressed="false">Ligar níveis automáticos</button>
+                <label for="auto-interval" style="font-size:.9rem;color:var(--ink-soft)">a cada
+                  <input type="number" id="auto-interval" min="5" max="120" step="1" value="20" style="width:72px" /> segundos</label>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h4>Respiração e movimento</h4>
+
+              <h5>Respiração coerente</h5>
+              <p>Um tom-guia que cresce e diminui no ritmo da respiração lenta. Inspire enquanto ele cresce, expire enquanto ele diminui.</p>
+              <div class="ctl">
+                <label for="breath-cpm">Ciclos por minuto <output id="breath-cpm-out">5,5</output></label>
+                <input type="range" id="breath-cpm" min="4" max="7" step="0.1" value="5.5" />
+              </div>
+              <div class="ctl">
+                <label for="breath-vol">Volume do tom-guia <output id="breath-vol-out">0%</output></label>
+                <input type="range" id="breath-vol" min="0" max="100" step="1" value="0" />
+              </div>
+
+              <h5>Áudio bilateral alternado</h5>
+              <p>Um tom que passeia de um ouvido ao outro, de um lado para o outro, no ritmo escolhido.</p>
+              <div class="ctl">
+                <label for="bilat-rate">Ritmo da alternância <output id="bilat-rate-out">1,5 Hz</output></label>
+                <input type="range" id="bilat-rate" min="0.5" max="4" step="0.1" value="1.5" />
+              </div>
+              <div class="ctl">
+                <label for="bilat-vol">Volume do tom bilateral <output id="bilat-vol-out">0%</output></label>
+                <input type="range" id="bilat-vol" min="0" max="100" step="1" value="0" />
+              </div>
+
+              <h5>Pulso isocrônico de 40 Hz</h5>
+              <p>Um tom de 440 Hz ligando e desligando 40 vezes por segundo.</p>
+              <div class="tgl-grid">
+                <button class="tgl" type="button" id="pulse40-toggle" aria-pressed="false">Ligar o pulso de 40 Hz</button>
+              </div>
+              <div class="ctl">
+                <label for="pulse40-vol">Volume do pulso <output id="pulse40-vol-out">50%</output></label>
+                <input type="range" id="pulse40-vol" min="0" max="100" step="1" value="50" />
+              </div>
+            </div>
+
+            <div class="panel">
+              <h4>Sino tibetano</h4>
+              <p>Uma pancada de sino sintetizada na hora, com harmônicos inarmônicos e decaimento longo. Funciona com o gerador ligado ou sozinho.</p>
+              <div class="panel-actions">
+                <button class="btn" type="button" id="bowl-strike">Tocar o sino</button>
+                <button class="tgl" type="button" id="bowl-auto" aria-pressed="false">Repetir a cada 10 segundos</button>
+              </div>
+              <div class="ctl">
+                <label for="bowl-vol">Volume do sino <output id="bowl-vol-out">70%</output></label>
+                <input type="range" id="bowl-vol" min="0" max="100" step="1" value="70" />
+              </div>
+            </div>
+
+            <div class="panel wide">
+              <h4>Teclas binaurais</h4>
+              <p>Segure uma tecla: a nota toca no ouvido esquerdo e a mesma nota mais o batimento escolhido toca no direito. Funciona com o gerador ligado ou sozinho — precisa de fones para perceber a diferença.</p>
+              <div class="keys" id="binaural-keys" role="group" aria-label="Teclas binaurais, de dó a dó"></div>
             </div>
           </div>
 
@@ -1196,8 +1377,10 @@ Amém.</p>
     </script>
     <script>
       (function () {
+        // ---------- elementos ----------
         var carrierEl = document.getElementById('carrier');
         var beatEl = document.getElementById('beat');
+        var beatNumEl = document.getElementById('beat-num');
         var volEl = document.getElementById('neural-vol');
         var carrierOut = document.getElementById('carrier-out');
         var beatOut = document.getElementById('beat-out');
@@ -1212,23 +1395,441 @@ Amém.</p>
         var timerEl = document.getElementById('neural-timer');
         var dlBtn = document.getElementById('neural-download');
         var dlStatus = document.getElementById('dl-status');
+        var dlDurEl = document.getElementById('dl-dur');
+        var dlSrEl = document.getElementById('dl-sr');
+        var dlSizeEl = document.getElementById('dl-size');
         var modeBinBtn = document.getElementById('mode-binaural');
         var modeIsoBtn = document.getElementById('mode-iso');
         var modeNote = document.getElementById('mode-note');
         var canvas = document.getElementById('neural-canvas');
         var ctx2d = canvas ? canvas.getContext('2d') : null;
 
+        var solfVolEl = document.getElementById('solf-vol');
+        var omVolEl = document.getElementById('om-vol');
+        var pinkEl = document.getElementById('pink-vol');
+        var brownEl = document.getElementById('brown-vol');
+        var droneEl = document.getElementById('drone-vol');
+        var autoIntervalEl = document.getElementById('auto-interval');
+        var breathCpmEl = document.getElementById('breath-cpm');
+        var breathVolEl = document.getElementById('breath-vol');
+        var bilatRateEl = document.getElementById('bilat-rate');
+        var bilatVolEl = document.getElementById('bilat-vol');
+        var pulse40VolEl = document.getElementById('pulse40-vol');
+        var bowlVolEl = document.getElementById('bowl-vol');
+
+        // ---------- estado ----------
         var mode = 'binaural'; // 'binaural' | 'iso'
         var timerMinutes = 0;
-        var audioCtx = null, oscL = null, oscR = null, gainNode = null, merger = null, lfo = null, lfoGain = null, isoGain = null;
+        var audioCtx = null, master = null, refs = null;
         var playing = false;
         var startedAt = 0, timerInt = null, rafId = null;
+        var SOLF_FREQS = [174, 285, 396, 417, 528, 639, 741, 852, 963];
+        var solfActive = [];
+        var harmState = { fifth: false, oct: false, third: false };
+        var omOn = false, pulse40On = false, autoOn = false, bowlAutoOn = false;
+        var autoMul = { pink: 1, brown: 1, drone: 1 };
+        var autoInt = null, bowlInt = null;
 
         function fmt(n, d) { return n.toFixed(d == null ? 2 : d).replace('.', ','); }
         function carrier() { return parseFloat(carrierEl.value); }
         function beat() { return parseFloat(beatEl.value); }
         function vol() { return parseInt(volEl.value, 10) / 100; }
+        function sliderVal(el) { return parseInt(el.value, 10) / 100; }
 
+        function readSettings() {
+          return {
+            carrier: carrier(), beat: beat(), vol: vol(), mode: mode,
+            solf: solfActive.slice(), solfVol: sliderVal(solfVolEl),
+            harm: { fifth: harmState.fifth, oct: harmState.oct, third: harmState.third },
+            pink: sliderVal(pinkEl), brown: sliderVal(brownEl), drone: sliderVal(droneEl),
+            breathCpm: parseFloat(breathCpmEl.value), breathVol: sliderVal(breathVolEl),
+            bilatRate: parseFloat(bilatRateEl.value), bilatVol: sliderVal(bilatVolEl),
+            pulse40: pulse40On, pulse40Vol: sliderVal(pulse40VolEl),
+            om: omOn, omVol: sliderVal(omVolEl)
+          };
+        }
+
+        // ---------- ruídos (buffers gerados na hora) ----------
+        function pinkBuffer(ctx) {
+          var len = Math.floor(ctx.sampleRate * 4);
+          var buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+          var data = buffer.getChannelData(0);
+          var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (var i = 0; i < len; i++) {
+            var white = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + white * 0.0555179;
+            b1 = 0.99332 * b1 + white * 0.0750759;
+            b2 = 0.96900 * b2 + white * 0.1538520;
+            b3 = 0.86650 * b3 + white * 0.3104856;
+            b4 = 0.55000 * b4 + white * 0.5329522;
+            b5 = -0.7616 * b5 - white * 0.0168980;
+            data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
+            b6 = white * 0.115926;
+          }
+          return buffer;
+        }
+        function brownBuffer(ctx) {
+          var len = Math.floor(ctx.sampleRate * 4);
+          var buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+          var data = buffer.getChannelData(0);
+          var last = 0;
+          for (var i = 0; i < len; i++) {
+            var white = Math.random() * 2 - 1;
+            last = (last + 0.02 * white) / 1.02;
+            data[i] = last * 3.5;
+          }
+          return buffer;
+        }
+
+        // ---------- grafo de áudio (ao vivo e na exportação) ----------
+        // Todas as camadas nascem juntas; as desligadas ficam com ganho zero,
+        // assim ligar/desligar ao vivo é só mover ganhos, sem reconstruir nada.
+        function buildGraph(ctx, dest, s) {
+          var r = { nodes: [], startables: [], solfTones: {}, harm: {}, droneOscs: [] };
+          function reg(n) { r.nodes.push(n); return n; }
+          function osc(type, freq) {
+            var o = ctx.createOscillator(); o.type = type; o.frequency.value = freq;
+            reg(o); r.startables.push(o); return o;
+          }
+          function gn(v) { var g = ctx.createGain(); g.gain.value = v; reg(g); return g; }
+          function noiseSrc(buffer) {
+            var src = ctx.createBufferSource(); src.buffer = buffer; src.loop = true;
+            reg(src); r.startables.push(src); return src;
+          }
+
+          // base: binaural ou isocrônico
+          r.baseGain = gn(s.vol * 0.22);
+          r.baseGain.connect(dest);
+          if (s.mode === 'binaural') {
+            var merger = ctx.createChannelMerger(2); reg(merger);
+            r.oscL = osc('sine', s.carrier);
+            r.oscR = osc('sine', s.carrier + s.beat);
+            r.oscL.connect(merger, 0, 0);
+            r.oscR.connect(merger, 0, 1);
+            merger.connect(r.baseGain);
+          } else {
+            r.oscL = osc('sine', s.carrier);
+            r.isoGain = gn(s.vol * 0.22);
+            r.lfo = osc('square', s.beat);
+            r.isoLfoGain = gn(s.vol * 0.22);
+            r.isoOffset = ctx.createConstantSource(); r.isoOffset.offset.value = s.vol * 0.22;
+            reg(r.isoOffset); r.startables.push(r.isoOffset);
+            r.lfo.connect(r.isoLfoGain); r.isoLfoGain.connect(r.isoGain.gain);
+            r.isoOffset.connect(r.isoGain.gain);
+            r.oscL.connect(r.isoGain); r.isoGain.connect(dest);
+          }
+
+          // camada Solfeggio: tons puros empilháveis
+          r.solfGain = gn(s.solfVol * 0.16);
+          r.solfGain.connect(dest);
+          SOLF_FREQS.forEach(function (f) {
+            var o = osc('sine', f);
+            var g = gn(s.solf.indexOf(f) >= 0 ? 0.35 : 0);
+            o.connect(g); g.connect(r.solfGain);
+            r.solfTones[f] = g;
+          });
+
+          // harmônicos do portador
+          [[1.5, 'fifth', 0.30], [2, 'oct', 0.22], [3, 'third', 0.14]].forEach(function (h) {
+            var o = osc('sine', s.carrier * h[0]);
+            var g = gn(s.harm[h[1]] ? h[2] * s.vol * 0.22 : 0);
+            o.connect(g); g.connect(dest);
+            r.harm[h[1]] = { osc: o, gain: g, ratio: h[0], rel: h[2] };
+          });
+
+          // ambientes: ruído rosa, ruído marrom, drone harmônico
+          r.pinkGain = gn(s.pink * 0.22); r.pinkGain.connect(dest);
+          noiseSrc(pinkBuffer(ctx)).connect(r.pinkGain);
+          r.brownGain = gn(s.brown * 0.30); r.brownGain.connect(dest);
+          noiseSrc(brownBuffer(ctx)).connect(r.brownGain);
+          r.droneGain = gn(s.drone * 0.20); r.droneGain.connect(dest);
+          [[1, 0.5], [1.5, 0.32], [2, 0.22], [3, 0.12]].forEach(function (d) {
+            var o = osc('sine', s.carrier * d[0]);
+            var g = gn(d[1]);
+            o.connect(g); g.connect(r.droneGain);
+            r.droneOscs.push({ osc: o, ratio: d[0] });
+          });
+          var droneLfo = osc('sine', 0.07);
+          r.droneLfoGain = gn(s.drone * 0.20 * 0.3);
+          droneLfo.connect(r.droneLfoGain); r.droneLfoGain.connect(r.droneGain.gain);
+
+          // respiração coerente: tom-guia que cresce e diminui
+          var breathAmp = s.breathVol * 0.14;
+          r.breathOsc = osc('sine', 300);
+          r.breathGain = gn(breathAmp / 2);
+          r.breathLfo = osc('sine', s.breathCpm / 60);
+          r.breathLfoGain = gn(breathAmp / 2);
+          r.breathLfo.connect(r.breathLfoGain); r.breathLfoGain.connect(r.breathGain.gain);
+          var breathFreqGain = gn(35);
+          r.breathLfo.connect(breathFreqGain); breathFreqGain.connect(r.breathOsc.frequency);
+          r.breathOsc.connect(r.breathGain); r.breathGain.connect(dest);
+
+          // áudio bilateral alternado
+          r.bilatOsc = osc('sine', 440);
+          r.bilatGain = gn(s.bilatVol * 0.16);
+          var panner = ctx.createStereoPanner(); reg(panner);
+          r.bilatLfo = osc('sine', s.bilatRate);
+          var panGain = gn(0.9);
+          r.bilatLfo.connect(panGain); panGain.connect(panner.pan);
+          r.bilatOsc.connect(r.bilatGain); r.bilatGain.connect(panner); panner.connect(dest);
+
+          // pulso isocrônico de 40 Hz sobre 440 Hz
+          var pulseLevel = s.pulse40 ? s.pulse40Vol * 0.16 : 0;
+          r.pulseOsc = osc('sine', 440);
+          r.pulseGain = gn(pulseLevel / 2);
+          var pulseLfo = osc('square', 40);
+          var pulseLp = ctx.createBiquadFilter(); pulseLp.type = 'lowpass'; pulseLp.frequency.value = 240; reg(pulseLp);
+          r.pulseLfoGain = gn(pulseLevel / 2);
+          pulseLfo.connect(pulseLp); pulseLp.connect(r.pulseLfoGain); r.pulseLfoGain.connect(r.pulseGain.gain);
+          r.pulseOsc.connect(r.pulseGain); r.pulseGain.connect(dest);
+
+          // tom Om: 136,1 Hz e harmônicos
+          r.omGain = gn(s.om ? s.omVol * 0.14 : 0);
+          r.omGain.connect(dest);
+          [[136.1, 0.6], [272.2, 0.24], [408.3, 0.11], [544.4, 0.05]].forEach(function (p) {
+            var o = osc('sine', p[0]);
+            var g = gn(p[1]);
+            o.connect(g); g.connect(r.omGain);
+          });
+
+          return r;
+        }
+
+        function ensureCtx() {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AC();
+            master = audioCtx.createGain(); master.gain.value = 0.9;
+            var comp = audioCtx.createDynamicsCompressor();
+            comp.threshold.value = -18; comp.ratio.value = 4;
+            master.connect(comp); comp.connect(audioCtx.destination);
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        }
+
+        // ---------- ajustes ao vivo ----------
+        function applyLive() {
+          if (!audioCtx || !playing || !refs) return;
+          var c = carrier(), b = beat(), t = audioCtx.currentTime;
+          if (refs.oscL) refs.oscL.frequency.setTargetAtTime(c, t, 0.05);
+          if (mode === 'binaural' && refs.oscR) refs.oscR.frequency.setTargetAtTime(c + b, t, 0.05);
+          if (mode === 'iso') {
+            if (refs.lfo) refs.lfo.frequency.setTargetAtTime(b, t, 0.05);
+            var g = vol() * 0.22;
+            if (refs.isoGain) refs.isoGain.gain.setTargetAtTime(g, t, 0.05);
+            if (refs.isoLfoGain) refs.isoLfoGain.gain.setTargetAtTime(g, t, 0.05);
+            if (refs.isoOffset) refs.isoOffset.offset.setTargetAtTime(g, t, 0.05);
+          }
+          if (refs.baseGain) refs.baseGain.gain.setTargetAtTime(vol() * 0.22, t, 0.05);
+          Object.keys(refs.harm).forEach(function (k) {
+            var h = refs.harm[k];
+            h.osc.frequency.setTargetAtTime(c * h.ratio, t, 0.05);
+            h.gain.gain.setTargetAtTime(harmState[k] ? h.rel * vol() * 0.22 : 0, t, 0.05);
+          });
+          refs.droneOscs.forEach(function (d) {
+            d.osc.frequency.setTargetAtTime(c * d.ratio, t, 0.05);
+          });
+        }
+        function ambientBase(name) {
+          if (name === 'pink') return sliderVal(pinkEl) * 0.22;
+          if (name === 'brown') return sliderVal(brownEl) * 0.30;
+          return sliderVal(droneEl) * 0.20;
+        }
+        function applyAmbient(name, tc) {
+          if (!audioCtx || !refs) return;
+          var t = audioCtx.currentTime;
+          var level = ambientBase(name) * (autoOn ? autoMul[name] : 1);
+          var g = name === 'pink' ? refs.pinkGain : name === 'brown' ? refs.brownGain : refs.droneGain;
+          g.gain.setTargetAtTime(level, t, tc || 0.1);
+          if (name === 'drone') refs.droneLfoGain.gain.setTargetAtTime(level * 0.3, t, tc || 0.1);
+        }
+        function applyBreath() {
+          if (!audioCtx || !refs) return;
+          var t = audioCtx.currentTime;
+          var amp = sliderVal(breathVolEl) * 0.14;
+          refs.breathGain.gain.setTargetAtTime(amp / 2, t, 0.1);
+          refs.breathLfoGain.gain.setTargetAtTime(amp / 2, t, 0.1);
+          refs.breathLfo.frequency.setTargetAtTime(parseFloat(breathCpmEl.value) / 60, t, 0.1);
+        }
+        function applyBilat() {
+          if (!audioCtx || !refs) return;
+          var t = audioCtx.currentTime;
+          refs.bilatGain.gain.setTargetAtTime(sliderVal(bilatVolEl) * 0.16, t, 0.1);
+          refs.bilatLfo.frequency.setTargetAtTime(parseFloat(bilatRateEl.value), t, 0.1);
+        }
+        function applyPulse40() {
+          if (!audioCtx || !refs) return;
+          var t = audioCtx.currentTime;
+          var level = pulse40On ? sliderVal(pulse40VolEl) * 0.16 : 0;
+          refs.pulseGain.gain.setTargetAtTime(level / 2, t, 0.05);
+          refs.pulseLfoGain.gain.setTargetAtTime(level / 2, t, 0.05);
+        }
+        function applyOm() {
+          if (!audioCtx || !refs) return;
+          var t = audioCtx.currentTime;
+          refs.omGain.gain.setTargetAtTime(omOn ? sliderVal(omVolEl) * 0.14 : 0, t, 0.1);
+        }
+        function applySolf() {
+          if (!audioCtx || !refs) return;
+          var t = audioCtx.currentTime;
+          refs.solfGain.gain.setTargetAtTime(sliderVal(solfVolEl) * 0.16, t, 0.1);
+          SOLF_FREQS.forEach(function (f) {
+            refs.solfTones[f].gain.setTargetAtTime(solfActive.indexOf(f) >= 0 ? 0.35 : 0, t, 0.08);
+          });
+        }
+
+        // ---------- níveis automáticos ----------
+        function autoTick() {
+          var secs = Math.max(5, parseInt(autoIntervalEl.value, 10) || 20);
+          ['pink', 'brown', 'drone'].forEach(function (name) {
+            var el = name === 'pink' ? pinkEl : name === 'brown' ? brownEl : droneEl;
+            if (parseInt(el.value, 10) > 0) {
+              autoMul[name] = 0.3 + Math.random() * 0.7;
+              applyAmbient(name, secs / 4);
+            }
+          });
+        }
+        function startAutoLevels() {
+          stopAutoLevels();
+          if (!autoOn || !playing) return;
+          var secs = Math.max(5, parseInt(autoIntervalEl.value, 10) || 20);
+          autoInt = setInterval(autoTick, secs * 1000);
+        }
+        function stopAutoLevels() {
+          if (autoInt) { clearInterval(autoInt); autoInt = null; }
+        }
+
+        // ---------- tocar / parar ----------
+        function startAudio() {
+          var ctx = ensureCtx();
+          refs = buildGraph(ctx, master, readSettings());
+          refs.startables.forEach(function (n) { n.start(); });
+          playing = true; startedAt = Date.now();
+          playLabel.textContent = 'Pausar'; playIco.textContent = '❚❚';
+          statusEl.textContent = mode === 'binaural' ? 'Tocando · binaural' : 'Tocando · isocrônico';
+          startTimer(); draw(); startAutoLevels();
+        }
+        function stopAudio(updateUi) {
+          if (refs) {
+            refs.startables.forEach(function (n) { try { n.stop(); } catch (e) {} });
+            refs.nodes.forEach(function (n) { try { n.disconnect(); } catch (e) {} });
+            refs = null;
+          }
+          playing = false;
+          stopAutoLevels();
+          if (timerInt) { clearInterval(timerInt); timerInt = null; }
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; drawIdle(); }
+          if (updateUi !== false) {
+            playLabel.textContent = 'Ouvir agora'; playIco.textContent = '▶';
+            statusEl.textContent = ''; timerEl.textContent = '';
+          }
+        }
+        function startTimer() {
+          if (timerInt) clearInterval(timerInt);
+          timerEl.textContent = timerMinutes ? ('Restam ' + timerMinutes + ':00') : '';
+          if (!timerMinutes) return;
+          timerInt = setInterval(function () {
+            var elapsed = (Date.now() - startedAt) / 1000;
+            var remain = Math.max(0, timerMinutes * 60 - elapsed);
+            var mm = Math.floor(remain / 60), ss = Math.floor(remain % 60);
+            timerEl.textContent = 'Restam ' + mm + ':' + (ss < 10 ? '0' : '') + ss;
+            if (remain <= 0) { stopAudio(true); statusEl.textContent = 'Sessão encerrada pelo temporizador.'; }
+          }, 500);
+        }
+        playBtn.addEventListener('click', function () {
+          if (playing) stopAudio(true); else startAudio();
+        });
+
+        // ---------- sino tibetano sintetizado ----------
+        function strikeBowl() {
+          var ctx = ensureCtx();
+          var t = ctx.currentTime;
+          var peak = sliderVal(bowlVolEl) * 0.35;
+          var out = ctx.createGain(); out.gain.value = 1; out.connect(master);
+          var base = 220;
+          [[1, 0.45, 14], [2.756, 0.27, 10], [5.017, 0.16, 7], [8.2, 0.08, 4.5], [12.3, 0.04, 2.8]].forEach(function (p, i) {
+            [0, 0.6].forEach(function (detuneHz, j) {
+              if (j === 1 && i > 1) return; // par levemente desafinado só nos dois primeiros parciais
+              var o = ctx.createOscillator(); o.type = 'sine';
+              o.frequency.value = base * p[0] + detuneHz;
+              var g = ctx.createGain();
+              var amp = peak * p[1] * (j === 1 ? 0.7 : 1);
+              g.gain.setValueAtTime(0, t);
+              g.gain.linearRampToValueAtTime(amp, t + 0.01);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + p[2]);
+              o.connect(g); g.connect(out);
+              o.start(t); o.stop(t + p[2] + 0.1);
+              o.onended = function () { try { o.disconnect(); g.disconnect(); } catch (e) {} };
+            });
+          });
+        }
+        document.getElementById('bowl-strike').addEventListener('click', strikeBowl);
+        document.getElementById('bowl-auto').addEventListener('click', function () {
+          bowlAutoOn = !bowlAutoOn;
+          this.classList.toggle('active', bowlAutoOn);
+          this.setAttribute('aria-pressed', bowlAutoOn ? 'true' : 'false');
+          if (bowlAutoOn) {
+            strikeBowl();
+            bowlInt = setInterval(strikeBowl, 10000);
+          } else if (bowlInt) {
+            clearInterval(bowlInt); bowlInt = null;
+          }
+        });
+
+        // ---------- teclas binaurais ----------
+        (function buildKeys() {
+          var wrap = document.getElementById('binaural-keys');
+          if (!wrap) return;
+          var names = ['Dó', 'Dó♯', 'Ré', 'Ré♯', 'Mi', 'Fá', 'Fá♯', 'Sol', 'Sol♯', 'Lá', 'Lá♯', 'Si', 'Dó'];
+          var blacks = [1, 3, 6, 8, 10];
+          names.forEach(function (name, i) {
+            var freq = 261.63 * Math.pow(2, i / 12);
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'key' + (blacks.indexOf(i) >= 0 ? ' black' : '');
+            btn.textContent = name;
+            btn.setAttribute('aria-label', 'Tecla ' + name);
+            var nodes = null;
+            function press(e) {
+              e.preventDefault();
+              if (nodes) return;
+              var ctx = ensureCtx();
+              var t = ctx.currentTime;
+              var merger = ctx.createChannelMerger(2);
+              var g = ctx.createGain();
+              g.gain.setValueAtTime(0, t);
+              g.gain.linearRampToValueAtTime(0.12, t + 0.04);
+              var oL = ctx.createOscillator(); oL.type = 'sine'; oL.frequency.value = freq;
+              var oR = ctx.createOscillator(); oR.type = 'sine'; oR.frequency.value = freq + beat();
+              oL.connect(merger, 0, 0); oR.connect(merger, 0, 1);
+              merger.connect(g); g.connect(master);
+              oL.start(); oR.start();
+              nodes = { oL: oL, oR: oR, g: g, merger: merger };
+              btn.classList.add('on');
+            }
+            function release() {
+              if (!nodes) return;
+              var t = audioCtx.currentTime, n = nodes; nodes = null;
+              btn.classList.remove('on');
+              n.g.gain.cancelScheduledValues(t);
+              n.g.gain.setValueAtTime(n.g.gain.value, t);
+              n.g.gain.linearRampToValueAtTime(0, t + 0.18);
+              try { n.oL.stop(t + 0.25); n.oR.stop(t + 0.25); } catch (e) {}
+              setTimeout(function () {
+                [n.oL, n.oR, n.g, n.merger].forEach(function (x) { try { x.disconnect(); } catch (e) {} });
+              }, 400);
+            }
+            btn.addEventListener('pointerdown', press);
+            btn.addEventListener('pointerup', release);
+            btn.addEventListener('pointerleave', release);
+            btn.addEventListener('pointercancel', release);
+            btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+            wrap.appendChild(btn);
+          });
+        })();
+
+        // ---------- controles: base ----------
         function refreshLabels() {
           var c = carrier(), b = beat();
           carrierOut.textContent = Math.round(c) + ' Hz';
@@ -1237,6 +1838,7 @@ Amém.</p>
           freqLeft.textContent = fmt(c) + ' Hz';
           freqRight.textContent = mode === 'iso' ? fmt(c) + ' Hz · pulsando' : fmt(c + b) + ' Hz';
           freqBeat.textContent = fmt(b) + ' Hz';
+          if (beatNumEl && document.activeElement !== beatNumEl) beatNumEl.value = b.toFixed(2);
           if (playing) applyLive();
         }
         function clearActivePresets() {
@@ -1250,8 +1852,14 @@ Amém.</p>
             refreshLabels();
           });
         });
-        [carrierEl, beatEl].forEach(function (el) {
-          el.addEventListener('input', function () { clearActivePresets(); refreshLabels(); });
+        carrierEl.addEventListener('input', function () { clearActivePresets(); refreshLabels(); });
+        beatEl.addEventListener('input', function () { clearActivePresets(); refreshLabels(); });
+        beatNumEl.addEventListener('change', function () {
+          var v = parseFloat(String(beatNumEl.value).replace(',', '.'));
+          if (isNaN(v)) { beatNumEl.value = beat().toFixed(2); return; }
+          v = Math.min(100, Math.max(0.1, v));
+          beatEl.value = v;
+          clearActivePresets(); refreshLabels();
         });
         volEl.addEventListener('input', refreshLabels);
 
@@ -1276,86 +1884,83 @@ Amém.</p>
           });
         });
 
-        function ensureCtx() {
-          if (!audioCtx) {
-            var AC = window.AudioContext || window.webkitAudioContext;
-            audioCtx = new AC();
-          }
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          return audioCtx;
+        // ---------- controles: camadas ----------
+        function wireVolume(el, outId, apply) {
+          var out = document.getElementById(outId);
+          el.addEventListener('input', function () {
+            if (out) out.textContent = el.value + '%';
+            if (apply) apply();
+          });
         }
-        function applyLive() {
-          if (!audioCtx || !playing) return;
-          var c = carrier(), b = beat(), t = audioCtx.currentTime;
-          if (oscL) oscL.frequency.setTargetAtTime(c, t, 0.05);
-          if (mode === 'binaural' && oscR) oscR.frequency.setTargetAtTime(c + b, t, 0.05);
-          if (mode === 'iso' && lfo) lfo.frequency.setTargetAtTime(b, t, 0.05);
-          if (gainNode) gainNode.gain.setTargetAtTime(vol() * 0.22, t, 0.05);
-          if (isoGain) isoGain.gain.setTargetAtTime(vol() * 0.22, t, 0.05);
-        }
-        function startAudio() {
-          var ctx = ensureCtx();
-          var c = carrier(), b = beat();
-          gainNode = ctx.createGain(); gainNode.gain.value = vol() * 0.22;
-          merger = ctx.createChannelMerger(2);
-          if (mode === 'binaural') {
-            oscL = ctx.createOscillator(); oscL.type = 'sine'; oscL.frequency.value = c;
-            oscR = ctx.createOscillator(); oscR.type = 'sine'; oscR.frequency.value = c + b;
-            var gL = ctx.createGain(); gL.gain.value = 1;
-            var gR = ctx.createGain(); gR.gain.value = 1;
-            oscL.connect(gL); gL.connect(merger, 0, 0);
-            oscR.connect(gR); gR.connect(merger, 0, 1);
-            merger.connect(gainNode); gainNode.connect(ctx.destination);
-            oscL.start(); oscR.start();
-          } else {
-            oscL = ctx.createOscillator(); oscL.type = 'sine'; oscL.frequency.value = c;
-            isoGain = ctx.createGain(); isoGain.gain.value = vol() * 0.22;
-            lfo = ctx.createOscillator(); lfo.type = 'square'; lfo.frequency.value = b;
-            lfoGain = ctx.createGain(); lfoGain.gain.value = vol() * 0.22;
-            // Square LFO through waveshaper-like gain: use gain modulation 0..1
-            var lfoOffset = ctx.createConstantSource(); lfoOffset.offset.value = vol() * 0.22;
-            lfo.connect(lfoGain); lfoGain.connect(isoGain.gain); lfoOffset.connect(isoGain.gain);
-            oscL.connect(isoGain); isoGain.connect(ctx.destination);
-            lfo.start(); lfoOffset.start();
-            isoGain._offset = lfoOffset;
-          }
-          playing = true; startedAt = Date.now();
-          playLabel.textContent = 'Pausar'; playIco.textContent = '❚❚';
-          statusEl.textContent = mode === 'binaural' ? 'Tocando · binaural' : 'Tocando · isocrônico';
-          startTimer(); draw();
-        }
-        function stopAudio(updateUi) {
-          try { if (oscL) oscL.stop(); } catch (e) {}
-          try { if (oscR) oscR.stop(); } catch (e) {}
-          try { if (lfo) lfo.stop(); } catch (e) {}
-          try { if (isoGain && isoGain._offset) isoGain._offset.stop(); } catch (e) {}
-          [oscL, oscR, lfo, lfoGain, gainNode, merger, isoGain].forEach(function (n) { try { if (n) n.disconnect(); } catch (e) {} });
-          oscL = oscR = lfo = lfoGain = gainNode = merger = isoGain = null;
-          playing = false;
-          if (timerInt) { clearInterval(timerInt); timerInt = null; }
-          if (rafId) { cancelAnimationFrame(rafId); rafId = null; drawIdle(); }
-          if (updateUi !== false) {
-            playLabel.textContent = 'Ouvir agora'; playIco.textContent = '▶';
-            statusEl.textContent = ''; timerEl.textContent = '';
-          }
-        }
-        function startTimer() {
-          if (timerInt) clearInterval(timerInt);
-          timerEl.textContent = timerMinutes ? ('Restam ' + timerMinutes + ':00') : '';
-          if (!timerMinutes) return;
-          timerInt = setInterval(function () {
-            var elapsed = (Date.now() - startedAt) / 1000;
-            var remain = Math.max(0, timerMinutes * 60 - elapsed);
-            var mm = Math.floor(remain / 60), ss = Math.floor(remain % 60);
-            timerEl.textContent = 'Restam ' + mm + ':' + (ss < 10 ? '0' : '') + ss;
-            if (remain <= 0) { stopAudio(true); statusEl.textContent = 'Sessão encerrada pelo temporizador.'; }
-          }, 500);
-        }
-        playBtn.addEventListener('click', function () {
-          if (playing) stopAudio(true); else startAudio();
+        document.querySelectorAll('.solf-tgl').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var f = parseInt(btn.getAttribute('data-freq'), 10);
+            var idx = solfActive.indexOf(f);
+            if (idx >= 0) solfActive.splice(idx, 1); else solfActive.push(f);
+            var on = idx < 0;
+            btn.classList.toggle('active', on);
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            applySolf();
+          });
         });
+        wireVolume(solfVolEl, 'solf-vol-out', applySolf);
+        [['harm-15', 'fifth'], ['harm-2', 'oct'], ['harm-3', 'third']].forEach(function (pair) {
+          var btn = document.getElementById(pair[0]);
+          btn.addEventListener('click', function () {
+            harmState[pair[1]] = !harmState[pair[1]];
+            btn.classList.toggle('active', harmState[pair[1]]);
+            btn.setAttribute('aria-pressed', harmState[pair[1]] ? 'true' : 'false');
+            applyLive();
+          });
+        });
+        document.getElementById('om-toggle').addEventListener('click', function () {
+          omOn = !omOn;
+          this.classList.toggle('active', omOn);
+          this.setAttribute('aria-pressed', omOn ? 'true' : 'false');
+          applyOm();
+        });
+        wireVolume(omVolEl, 'om-vol-out', applyOm);
+        wireVolume(pinkEl, 'pink-vol-out', function () { applyAmbient('pink'); });
+        wireVolume(brownEl, 'brown-vol-out', function () { applyAmbient('brown'); });
+        wireVolume(droneEl, 'drone-vol-out', function () { applyAmbient('drone'); });
+        document.getElementById('auto-toggle').addEventListener('click', function () {
+          autoOn = !autoOn;
+          this.classList.toggle('active', autoOn);
+          this.setAttribute('aria-pressed', autoOn ? 'true' : 'false');
+          if (autoOn) {
+            startAutoLevels();
+          } else {
+            stopAutoLevels();
+            autoMul = { pink: 1, brown: 1, drone: 1 };
+            ['pink', 'brown', 'drone'].forEach(function (name) { applyAmbient(name); });
+          }
+        });
+        autoIntervalEl.addEventListener('change', function () {
+          var v = parseInt(autoIntervalEl.value, 10);
+          if (isNaN(v)) v = 20;
+          autoIntervalEl.value = Math.min(120, Math.max(5, v));
+          if (autoOn) startAutoLevels();
+        });
+        breathCpmEl.addEventListener('input', function () {
+          document.getElementById('breath-cpm-out').textContent = fmt(parseFloat(breathCpmEl.value), 1);
+          applyBreath();
+        });
+        wireVolume(breathVolEl, 'breath-vol-out', applyBreath);
+        bilatRateEl.addEventListener('input', function () {
+          document.getElementById('bilat-rate-out').textContent = fmt(parseFloat(bilatRateEl.value), 1) + ' Hz';
+          applyBilat();
+        });
+        wireVolume(bilatVolEl, 'bilat-vol-out', applyBilat);
+        document.getElementById('pulse40-toggle').addEventListener('click', function () {
+          pulse40On = !pulse40On;
+          this.classList.toggle('active', pulse40On);
+          this.setAttribute('aria-pressed', pulse40On ? 'true' : 'false');
+          applyPulse40();
+        });
+        wireVolume(pulse40VolEl, 'pulse40-vol-out', applyPulse40);
+        wireVolume(bowlVolEl, 'bowl-vol-out', null);
 
-        // ---- Visualização ----
+        // ---------- visualização ----------
         function drawIdle() {
           if (!ctx2d) return;
           var W = canvas.width, H = canvas.height;
@@ -1372,8 +1977,6 @@ Amém.</p>
           var W = canvas.width, H = canvas.height;
           var t = (Date.now() - startedAt) / 1000;
           var b = beat();
-          var pulse = 0.5 + 0.5 * Math.sin(2 * Math.PI * Math.min(b, 8) * t * 0.25);
-          // visual pulse slowed for display when beat is fast
           var displayPulse = 0.5 + 0.5 * Math.sin(2 * Math.PI * (b / 4) * t);
           ctx2d.clearRect(0, 0, W, H);
           var isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -1390,7 +1993,6 @@ Amém.</p>
           ctx2d.font = '600 26px Marcellus, serif'; ctx2d.textAlign = 'center'; ctx2d.textBaseline = 'middle';
           ctx2d.fillText(fmt(b), cx, cy - 8);
           ctx2d.font = '15px Spectral, serif'; ctx2d.fillText('Hz', cx, cy + 18);
-          // ondas esquerda / direita embaixo
           ctx2d.lineWidth = 2;
           [-1, 1].forEach(function (side, idx) {
             ctx2d.strokeStyle = idx === 0 ? (isDark ? '#7fbfa9' : '#2f5d50') : (isDark ? '#eac26a' : '#b07d1e');
@@ -1413,7 +2015,7 @@ Amém.</p>
         drawIdle();
         refreshLabels();
 
-        // ---- Download WAV (60s, estéreo, loop) ----
+        // ---------- download WAV ----------
         function encodeWAV(buff) {
           var ch = buff.numberOfChannels, sr = buff.sampleRate, len = buff.length;
           var bytes = 44 + len * ch * 2;
@@ -1431,39 +2033,43 @@ Amém.</p>
           }
           return new Blob([ab], { type: 'audio/wav' });
         }
+        function dlEstimate() {
+          var dur = parseInt(dlDurEl.value, 10) * 60;
+          var sr = parseInt(dlSrEl.value, 10);
+          var mb = (44 + dur * sr * 2 * 2) / (1024 * 1024);
+          dlSizeEl.textContent = 'Tamanho aproximado: ' + fmt(mb, mb < 10 ? 1 : 0) + ' MB';
+        }
+        dlDurEl.addEventListener('change', dlEstimate);
+        dlSrEl.addEventListener('change', dlEstimate);
+        dlEstimate();
         dlBtn.addEventListener('click', function () {
-          dlBtn.disabled = true; dlStatus.textContent = 'Gerando o arquivo…';
-          var dur = 60, sr = 44100;
+          var durMin = parseInt(dlDurEl.value, 10);
+          var dur = durMin * 60;
+          var sr = parseInt(dlSrEl.value, 10);
+          var s = readSettings();
+          dlBtn.disabled = true;
+          dlStatus.textContent = 'Gerando o arquivo… sessões longas podem levar um instante.';
           var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
           var off = new OC(2, sr * dur, sr);
-          var c = carrier(), b = beat(), g = vol() * 0.22;
-          var gn = off.createGain(); gn.gain.value = g;
-          // fade curto nas pontas para o loop não clicar
-          gn.gain.setValueAtTime(0, 0); gn.gain.linearRampToValueAtTime(g, 0.4);
-          gn.gain.setValueAtTime(g, dur - 0.4); gn.gain.linearRampToValueAtTime(0, dur);
-          var mg = off.createChannelMerger(2);
-          if (mode === 'binaural') {
-            var o1 = off.createOscillator(); o1.type = 'sine'; o1.frequency.value = c;
-            var o2 = off.createOscillator(); o2.type = 'sine'; o2.frequency.value = c + b;
-            o1.connect(mg, 0, 0); o2.connect(mg, 0, 1); mg.connect(gn); gn.connect(off.destination);
-            o1.start(); o2.start();
-          } else {
-            var o = off.createOscillator(); o.type = 'sine'; o.frequency.value = c;
-            var ig = off.createGain(); ig.gain.value = 0.5;
-            var lfoO = off.createOscillator(); lfoO.type = 'sine'; lfoO.frequency.value = b;
-            var lg = off.createGain(); lg.gain.value = 0.5; var offs = off.createConstantSource(); offs.offset.value = 0.5;
-            lfoO.connect(lg); lg.connect(ig.gain); offs.connect(ig.gain);
-            o.connect(ig); ig.connect(gn); gn.connect(off.destination);
-            o.start(); lfoO.start(); offs.start();
-          }
+          var offMaster = off.createGain();
+          var fade = Math.min(1.5, dur / 10);
+          offMaster.gain.setValueAtTime(0, 0);
+          offMaster.gain.linearRampToValueAtTime(0.9, fade);
+          offMaster.gain.setValueAtTime(0.9, dur - fade);
+          offMaster.gain.linearRampToValueAtTime(0, dur);
+          offMaster.connect(off.destination);
+          var r = buildGraph(off, offMaster, s);
+          r.startables.forEach(function (n) { n.start(0); });
           off.startRendering().then(function (buff) {
             var blob = encodeWAV(buff);
             var url = URL.createObjectURL(blob);
             var a = document.createElement('a');
-            a.href = url; a.download = 'sons-neurais-' + fmt(b).replace(',', '-') + 'hz-1min.wav';
+            a.href = url;
+            a.download = 'sons-neurais-' + fmt(s.beat).replace(',', '-') + 'hz-' + durMin + 'min.wav';
             document.body.appendChild(a); a.click(); document.body.removeChild(a);
             setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-            dlStatus.textContent = 'Pronto — WAV de 1 minuto gerado. Repita em loop no seu tocador para a sessão completa.';
+            dlStatus.textContent = 'Pronto — WAV de ' + durMin + (durMin === 1 ? ' minuto' : ' minutos') +
+              ' gerado, com as camadas ligadas. O sino e as teclas são só ao vivo e não entram no arquivo.';
             dlBtn.disabled = false;
           }).catch(function () {
             dlStatus.textContent = 'Não foi possível gerar o arquivo neste navegador. A escuta ao vivo continua funcionando.';
