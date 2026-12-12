@@ -395,6 +395,22 @@
       .archive-note strong{color:var(--ink)}
       .archive-note ul{margin:8px 0 0;padding-left:20px}
       .archive-note li{margin:4px 0}
+      .doc-lead{margin:26px 0 0;color:var(--ink-soft)}
+      .doc-list{list-style:none;margin:8px 0 0;padding:0}
+      .doc-list li{
+        display:flex;gap:8px 16px;align-items:baseline;flex-wrap:wrap;
+        padding:15px 4px;border-top:1px solid var(--line);
+      }
+      .doc-list li:first-child{border-top:none}
+      .doc-list .doc-title{color:var(--ink);font-weight:600;font-size:1.05rem}
+      .doc-list .note{display:block;color:var(--ink-soft);font-size:.93rem;font-style:italic}
+      .doc-list .doc-dl{margin-left:auto;flex:none;display:flex;gap:8px;flex-wrap:wrap}
+      .doc-list .doc-dl a{
+        display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;
+        border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);
+        color:var(--gold);text-decoration:none;font-size:.88rem;white-space:nowrap;
+      }
+      .doc-list .doc-dl a:hover{border-color:var(--gold);color:var(--gold-bright)}
 
       /* ---------- about / footer ---------- */
       .about{
@@ -1316,22 +1332,71 @@ Amém.</p>
       <section id="acervo" aria-labelledby="acervo-h">
         <div class="sec-head">
           <h2 id="acervo-h">O acervo do grupo</h2>
-          <p>A exportação completa do grupo — feita pelo próprio WhatsApp em 4 de dezembro de 2026 — guarda bem mais do que cabe nesta página. Os textos principais estão publicados aqui; o material pesado continua no grupo.</p>
+          <p>A exportação completa do grupo — feita pelo próprio WhatsApp em 4 de dezembro de 2026 — guarda bem mais do que cabe nesta página. Os textos principais estão publicados aqui e os documentos do acervo estão logo abaixo, para baixar; só os vídeos e os áudios longos continuam no grupo.</p>
         </div>
         <div class="archive-grid">
           <div class="stat"><div class="num">402</div><div class="lbl">mensagens trocadas</div></div>
           <div class="stat"><div class="num">131</div><div class="lbl">imagens compartilhadas</div></div>
           <div class="stat"><div class="num">16</div><div class="lbl">vídeos (o maior, com 80 MB)</div></div>
-          <div class="stat"><div class="num">8</div><div class="lbl">PDFs e apresentações</div></div>
+          <div class="stat"><div class="num">13</div><div class="lbl">PDFs e 4 apresentações — para baixar aqui</div></div>
         </div>
+        <p class="doc-lead">Os documentos que circularam no grupo, na ordem em que Allan os compartilhou — para baixar:</p>
+        <ul class="doc-list">
+          <li>
+            <div><span class="doc-title">O Aroma Sagrado</span><span class="note">Guia completo de ofertas, intenções e posturas com incenso nas tradições espirituais.</span></div>
+            <span class="doc-dl"><a href="acervo-o-aroma-sagrado-incenso.pdf" download aria-label="Baixar O Aroma Sagrado (PDF, 0,3 MB)">↓ PDF · 0,3 MB</a></span>
+          </li>
+          <li>
+            <div><span class="doc-title">Um Guia Prático para Colaboração com IA</span><span class="note">Dominando as regras da co-inteligência.</span></div>
+            <span class="doc-dl"><a href="acervo-guia-colaboracao-com-ia.pdf" download aria-label="Baixar Um Guia Prático para Colaboração com IA (PDF, 0,1 MB)">↓ PDF · 0,1 MB</a></span>
+          </li>
+          <li>
+            <div><span class="doc-title">Bioenergética</span><span class="note">Cartilha do Ministério da Saúde sobre as Práticas Integrativas e Complementares.</span></div>
+            <span class="doc-dl"><a href="acervo-bioenergetica-ministerio-da-saude.pdf" download aria-label="Baixar Bioenergética (PDF, 3,9 MB)">↓ PDF · 3,9 MB</a></span>
+          </li>
+          <li>
+            <div><span class="doc-title">Transforme Texto em Áudio com Gemini</span><span class="note">Guia visual rápido para ouvir qualquer conteúdo no celular.</span></div>
+            <span class="doc-dl"><a href="acervo-transforme-texto-em-audio-com-gemini.pdf" download aria-label="Baixar Transforme Texto em Áudio com Gemini (PDF, 7,3 MB)">↓ PDF · 7,3 MB</a></span>
+          </li>
+          <li>
+            <div><span class="doc-title">Aikido com IA</span><span class="note">Usar a inteligência artificial para obter a melhor resposta possível, preservando a soberania do pensamento.</span></div>
+            <span class="doc-dl"><a href="acervo-aikido-com-ia.pdf" download aria-label="Baixar Aikido com IA (PDF, 0,2 MB)">↓ PDF · 0,2 MB</a></span>
+          </li>
+          <li>
+            <div><span class="doc-title">O Paradigma do Refinamento Silencioso</span><span class="note">Usar a IA com segurança, refinando os textos até o melhor resultado.</span></div>
+            <span class="doc-dl"><a href="acervo-paradigma-refinamento-silencioso.pdf" download aria-label="Baixar O Paradigma do Refinamento Silencioso (PDF, 9,2 MB)">↓ PDF · 9,2 MB</a><a href="acervo-paradigma-refinamento-silencioso.pptx" download aria-label="Baixar O Paradigma do Refinamento Silencioso (PowerPoint, 10,3 MB)">↓ PowerPoint · 10,3 MB</a></span>
+          </li>
+          <li>
+            <div><span class="doc-title">O Fio e o Labirinto</span><span class="note">Um blueprint para a soberania cognitiva na era da economia da atenção.</span></div>
+            <span class="doc-dl"><a href="acervo-o-fio-e-o-labirinto.pdf" download aria-label="Baixar O Fio e o Labirinto (PDF, 13,7 MB)">↓ PDF · 13,7 MB</a></span>
+          </li>
+          <li>
+            <div><span class="doc-title">A Profundidade Perdida</span><span class="note">Hábitos e práticas das décadas anteriores aos anos 70 que formavam seres humanos mais complexos.</span></div>
+            <span class="doc-dl"><a href="acervo-a-profundidade-perdida.pdf" download aria-label="Baixar A Profundidade Perdida (PDF, 0,1 MB)">↓ PDF · 0,1 MB</a></span>
+          </li>
+          <li>
+            <div><span class="doc-title">O Despertar da Imagem Verdadeira</span><span class="note">Guia prático da Meditação Shinsokan: transcender os cinco sentidos para manifestar a essência divina.</span></div>
+            <span class="doc-dl"><a href="acervo-despertar-da-imagem-verdadeira.pdf" download aria-label="Baixar O Despertar da Imagem Verdadeira (PDF, 6,3 MB)">↓ PDF · 6,3 MB</a><a href="acervo-despertar-da-imagem-verdadeira.pptx" download aria-label="Baixar O Despertar da Imagem Verdadeira (PowerPoint, 24,8 MB)">↓ PowerPoint · 24,8 MB</a></span>
+          </li>
+          <li>
+            <div><span class="doc-title">O Fim da Empresa, Não do Trabalho</span><span class="note">Como a IA está reescrevendo a arquitetura oculta da economia.</span></div>
+            <span class="doc-dl"><a href="acervo-o-fim-da-empresa.pdf" download aria-label="Baixar O Fim da Empresa, Não do Trabalho (PDF, 10,6 MB)">↓ PDF · 10,6 MB</a><a href="acervo-o-fim-da-empresa.pptx" download aria-label="Baixar O Fim da Empresa, Não do Trabalho (PowerPoint, 11,3 MB)">↓ PowerPoint · 11,3 MB</a></span>
+          </li>
+          <li>
+            <div><span class="doc-title">Manual Completo de Ervas</span><span class="note">Herbologia e magia natural.</span></div>
+            <span class="doc-dl"><a href="acervo-manual-completo-de-ervas.pdf" download aria-label="Baixar Manual Completo de Ervas (PDF, 1,8 MB)">↓ PDF · 1,8 MB</a></span>
+          </li>
+          <li>
+            <div><span class="doc-title">Dharmakaya: O Corpo da Verdade</span><span class="note">A natureza suprema da realidade, a vacuidade luminosa e o coração do despertar budista.</span></div>
+            <span class="doc-dl"><a href="acervo-dharmakaya.pdf" download aria-label="Baixar Dharmakaya: O Corpo da Verdade (PDF, 19,4 MB)">↓ PDF · 19,4 MB</a><a href="acervo-dharmakaya.pptx" download aria-label="Baixar Dharmakaya: O Corpo da Verdade (PowerPoint, 21,0 MB)">↓ PowerPoint · 21,0 MB</a></span>
+          </li>
+          <li>
+            <div><span class="doc-title">A Consciência Antes do Mundo</span><span class="note">O livro em PDF, como circulou no grupo (o EPUB está na seção Os livros).</span></div>
+            <span class="doc-dl"><a href="acervo-a-consciencia-antes-do-mundo.pdf" download aria-label="Baixar A Consciência Antes do Mundo (PDF, 0,3 MB)">↓ PDF · 0,3 MB</a></span>
+          </li>
+        </ul>
         <div class="archive-note">
-          <strong>O que fica no grupo (e por quê):</strong> os vídeos e os áudios longos — incluindo os áudios de Ho'oponopono gerados com inteligência artificial, que Allan chamou de “verdadeiras obras-primas, unindo espiritualidade, misticismo e esoterismo à luz da física teórica” — são arquivos grandes demais para uma página leve, e seguem disponíveis para quem está no grupo. Entre os documentos que circularam:
-          <ul>
-            <li><strong>Manual Completo de Ervas</strong> (PDF) — herbologia e magia natural.</li>
-            <li><strong>Versão completa em PDF sobre o incenso</strong> — o estudo que resume as nove convergências.</li>
-            <li><strong>Apresentações sobre a estrutura do trabalho com IA</strong> — como refinar textos com curadoria humana até o melhor resultado, em PowerPoint e PDF.</li>
-            <li><strong>Estudos longos em PDF</strong> sobre consciência, perdão e tradições espirituais, compartilhados ao longo de 2026.</li>
-          </ul>
+          <strong>O que fica no grupo (e por quê):</strong> os vídeos e os áudios longos — incluindo os áudios de Ho'oponopono gerados com inteligência artificial, que Allan chamou de “verdadeiras obras-primas, unindo espiritualidade, misticismo e esoterismo à luz da física teórica” — são arquivos grandes demais para uma página leve, e seguem disponíveis para quem está no grupo.
         </div>
         <div class="divider" aria-hidden="true"><span>✦</span></div>
       </section>
