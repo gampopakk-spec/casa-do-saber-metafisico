@@ -1064,7 +1064,7 @@ Amém.</p>
           <div class="layers-grid">
             <div class="panel">
               <h4>Camadas de tom</h4>
-              <p>Tons que se somam ao batimento quando você aperta “Ouvir”. Ligue só o que quiser ouvir.</p>
+              <p>Cada som tem o seu botão: aperte para ligar, aperte de novo para desligar. Os sons se somam uns aos outros e ao batimento — ligue só o que quiser ouvir.</p>
 
               <h5>Frequências Solfeggio</h5>
               <p>Nove tons puros que podem tocar juntos, empilhados. As associações que circulam para cada número são modernas, da literatura de sons de bem-estar — aqui elas entram como timbre, sem promessa de efeito.</p>
@@ -1115,15 +1115,24 @@ Amém.</p>
 
             <div class="panel">
               <h4>Ambientes</h4>
-              <p>Fundos sonoros contínuos. Volume em zero desliga a camada.</p>
+              <p>Fundos sonoros contínuos. Cada um tem o seu botão de ligar e o seu volume.</p>
 
+              <div class="tgl-grid">
+                <button class="tgl" type="button" id="pink-toggle" aria-pressed="false">Ligar ruído rosa</button>
+              </div>
               <div class="ctl">
                 <label for="pink-vol">Ruído rosa — como chuva suave <output id="pink-vol-out">0%</output></label>
                 <input type="range" id="pink-vol" min="0" max="100" step="1" value="0" />
               </div>
+              <div class="tgl-grid">
+                <button class="tgl" type="button" id="brown-toggle" aria-pressed="false">Ligar ruído marrom</button>
+              </div>
               <div class="ctl">
                 <label for="brown-vol">Ruído marrom — grave, como vento distante <output id="brown-vol-out">0%</output></label>
                 <input type="range" id="brown-vol" min="0" max="100" step="1" value="0" />
+              </div>
+              <div class="tgl-grid">
+                <button class="tgl" type="button" id="drone-toggle" aria-pressed="false">Ligar drone harmônico</button>
               </div>
               <div class="ctl">
                 <label for="drone-vol">Drone harmônico — acorde grave que respira devagar <output id="drone-vol-out">0%</output></label>
@@ -1144,6 +1153,9 @@ Amém.</p>
 
               <h5>Respiração coerente</h5>
               <p>Um tom-guia que cresce e diminui no ritmo da respiração lenta. Inspire enquanto ele cresce, expire enquanto ele diminui.</p>
+              <div class="tgl-grid">
+                <button class="tgl" type="button" id="breath-toggle" aria-pressed="false">Ligar respiração coerente</button>
+              </div>
               <div class="ctl">
                 <label for="breath-cpm">Ciclos por minuto <output id="breath-cpm-out">5,5</output></label>
                 <input type="range" id="breath-cpm" min="4" max="7" step="0.1" value="5.5" />
@@ -1155,6 +1167,9 @@ Amém.</p>
 
               <h5>Áudio bilateral alternado</h5>
               <p>Um tom que passeia de um ouvido ao outro, de um lado para o outro, no ritmo escolhido.</p>
+              <div class="tgl-grid">
+                <button class="tgl" type="button" id="bilat-toggle" aria-pressed="false">Ligar áudio bilateral</button>
+              </div>
               <div class="ctl">
                 <label for="bilat-rate">Ritmo da alternância <output id="bilat-rate-out">1,5 Hz</output></label>
                 <input type="range" id="bilat-rate" min="0.5" max="4" step="0.1" value="1.5" />
@@ -1437,6 +1452,9 @@ Amém.</p>
         var solfActive = [];
         var harmState = { fifth: false, oct: false, third: false };
         var omOn = false, pulse40On = false, autoOn = false, bowlAutoOn = false;
+        // volume lembrado de cada camada com botão liga/desliga:
+        // desligar pelo botão zera o slider; religar restaura este valor
+        var layerSavedVol = { pink: 40, brown: 40, drone: 40, breath: 50, bilat: 50 };
         var autoMul = { pink: 1, brown: 1, drone: 1 };
         var autoInt = null, bowlInt = null;
 
@@ -1750,6 +1768,9 @@ Amém.</p>
         playBtn.addEventListener('click', function () {
           if (playing) stopAudio(true); else startAudio();
         });
+        // ligar qualquer camada com o gerador parado parte o motor na hora,
+        // para o som começar sem precisar apertar "Ouvir" antes
+        function ensurePlaying() { if (!playing) startAudio(); }
 
         // ---------- sino tibetano sintetizado ----------
         function strikeBowl() {
@@ -1895,12 +1916,46 @@ Amém.</p>
         });
 
         // ---------- controles: camadas ----------
-        function wireVolume(el, outId, apply) {
+        function wireVolume(el, outId, apply, isOn) {
           var out = document.getElementById(outId);
           el.addEventListener('input', function () {
             if (out) out.textContent = el.value + '%';
+            // camada ligada + volume acima de zero: o som tem de começar
+            if (isOn && isOn() && parseInt(el.value, 10) > 0) ensurePlaying();
             if (apply) apply();
           });
+        }
+        // camada com botão liga/desliga + slider de volume, sempre em sincronia:
+        // o slider é a fonte da verdade (acima de zero = ligada, zero = desligada);
+        // desligar pelo botão lembra o volume, religar restaura
+        function wireLayerToggle(btnId, el, outId, apply, key) {
+          var btn = document.getElementById(btnId);
+          var out = document.getElementById(outId);
+          function syncBtn() {
+            var on = parseInt(el.value, 10) > 0;
+            btn.classList.toggle('active', on);
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          }
+          btn.addEventListener('click', function () {
+            var cur = parseInt(el.value, 10);
+            if (cur > 0) {
+              layerSavedVol[key] = cur;
+              el.value = 0;
+            } else {
+              el.value = layerSavedVol[key] > 0 ? layerSavedVol[key] : 40;
+              ensurePlaying();
+            }
+            if (out) out.textContent = el.value + '%';
+            syncBtn();
+            if (apply) apply();
+          });
+          el.addEventListener('input', function () {
+            if (out) out.textContent = el.value + '%';
+            syncBtn();
+            if (parseInt(el.value, 10) > 0) ensurePlaying();
+            if (apply) apply();
+          });
+          syncBtn();
         }
         document.querySelectorAll('.solf-tgl').forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -1910,16 +1965,18 @@ Amém.</p>
             var on = idx < 0;
             btn.classList.toggle('active', on);
             btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            if (on) ensurePlaying();
             applySolf();
           });
         });
-        wireVolume(solfVolEl, 'solf-vol-out', applySolf);
+        wireVolume(solfVolEl, 'solf-vol-out', applySolf, function () { return solfActive.length > 0; });
         [['harm-15', 'fifth'], ['harm-2', 'oct'], ['harm-3', 'third']].forEach(function (pair) {
           var btn = document.getElementById(pair[0]);
           btn.addEventListener('click', function () {
             harmState[pair[1]] = !harmState[pair[1]];
             btn.classList.toggle('active', harmState[pair[1]]);
             btn.setAttribute('aria-pressed', harmState[pair[1]] ? 'true' : 'false');
+            if (harmState[pair[1]]) ensurePlaying();
             applyLive();
           });
         });
@@ -1927,12 +1984,13 @@ Amém.</p>
           omOn = !omOn;
           this.classList.toggle('active', omOn);
           this.setAttribute('aria-pressed', omOn ? 'true' : 'false');
+          if (omOn) ensurePlaying();
           applyOm();
         });
-        wireVolume(omVolEl, 'om-vol-out', applyOm);
-        wireVolume(pinkEl, 'pink-vol-out', function () { applyAmbient('pink'); });
-        wireVolume(brownEl, 'brown-vol-out', function () { applyAmbient('brown'); });
-        wireVolume(droneEl, 'drone-vol-out', function () { applyAmbient('drone'); });
+        wireVolume(omVolEl, 'om-vol-out', applyOm, function () { return omOn; });
+        wireLayerToggle('pink-toggle', pinkEl, 'pink-vol-out', function () { applyAmbient('pink'); }, 'pink');
+        wireLayerToggle('brown-toggle', brownEl, 'brown-vol-out', function () { applyAmbient('brown'); }, 'brown');
+        wireLayerToggle('drone-toggle', droneEl, 'drone-vol-out', function () { applyAmbient('drone'); }, 'drone');
         document.getElementById('auto-toggle').addEventListener('click', function () {
           autoOn = !autoOn;
           this.classList.toggle('active', autoOn);
@@ -1955,19 +2013,20 @@ Amém.</p>
           document.getElementById('breath-cpm-out').textContent = fmt(parseFloat(breathCpmEl.value), 1);
           applyBreath();
         });
-        wireVolume(breathVolEl, 'breath-vol-out', applyBreath);
+        wireLayerToggle('breath-toggle', breathVolEl, 'breath-vol-out', applyBreath, 'breath');
         bilatRateEl.addEventListener('input', function () {
           document.getElementById('bilat-rate-out').textContent = fmt(parseFloat(bilatRateEl.value), 1) + ' Hz';
           applyBilat();
         });
-        wireVolume(bilatVolEl, 'bilat-vol-out', applyBilat);
+        wireLayerToggle('bilat-toggle', bilatVolEl, 'bilat-vol-out', applyBilat, 'bilat');
         document.getElementById('pulse40-toggle').addEventListener('click', function () {
           pulse40On = !pulse40On;
           this.classList.toggle('active', pulse40On);
           this.setAttribute('aria-pressed', pulse40On ? 'true' : 'false');
+          if (pulse40On) ensurePlaying();
           applyPulse40();
         });
-        wireVolume(pulse40VolEl, 'pulse40-vol-out', applyPulse40);
+        wireVolume(pulse40VolEl, 'pulse40-vol-out', applyPulse40, function () { return pulse40On; });
         wireVolume(bowlVolEl, 'bowl-vol-out', null);
 
         // ---------- visualização ----------
