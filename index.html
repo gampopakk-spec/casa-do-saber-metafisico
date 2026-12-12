@@ -10,8 +10,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Spectral+SC:wght@500;600&display=swap" rel="stylesheet" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.5/jszip.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/epub.js/0.3.93/epub.min.js"></script>
     <style>
       :root{
         --bg:#f7f1e3;
@@ -307,41 +305,6 @@
       .book-meta strong{color:var(--ink)}
       .book-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 6px}
       .book-file-note{font-size:.9rem;color:var(--ink-faint);margin:0}
-      .reader-block{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
-      .reader-block h4{font-family:"Marcellus",serif;font-weight:400;font-size:1.25rem;margin:0 0 8px}
-      .reader-block>p{color:var(--ink-soft);max-width:46rem}
-      .reader-block>p strong{color:var(--ink)}
-      .reader-wrap{margin-top:16px}
-      .reader-toolbar{
-        display:flex;flex-wrap:wrap;gap:10px;align-items:center;
-        background:var(--surface-2);border:1px solid var(--line);border-bottom:none;
-        border-radius:12px 12px 0 0;padding:12px 14px;
-      }
-      .reader-toolbar label{font-family:"Spectral SC",serif;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-      .reader-toolbar select{
-        flex:1;min-width:180px;max-width:520px;padding:9px 10px;border-radius:8px;
-        border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-family:inherit;font-size:.95rem;
-      }
-      .font-ctl{display:flex;align-items:center;gap:8px;margin-left:auto}
-      .font-ctl button{
-        font-family:inherit;cursor:pointer;min-height:38px;min-width:44px;padding:6px 12px;border-radius:8px;
-        border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.95rem;
-      }
-      .font-ctl button:hover{border-color:var(--gold)}
-      .font-ctl output{font-variant-numeric:tabular-nums;color:var(--ink-soft);min-width:44px;text-align:center}
-      #epub-viewer{
-        height:min(72vh,660px);min-height:420px;background:#fffdf6;
-        border:1px solid var(--line);overflow:hidden;
-      }
-      #epub-viewer iframe{border:none}
-      .reader-nav{
-        display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
-        background:var(--surface-2);border:1px solid var(--line);border-top:none;
-        border-radius:0 0 12px 12px;padding:12px 14px;
-      }
-      .reader-loc{color:var(--ink-soft);font-size:.92rem;text-align:center;flex:1;min-width:160px}
-      .reader-status{font-size:.92rem;color:var(--teal);min-height:1.4em;margin-top:10px}
-      @media (max-width:640px){ .font-ctl{margin-left:0} #epub-viewer{height:68vh;min-height:380px} }
       .pix-row{
         display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:start;
         margin-top:24px;padding-top:24px;border-top:1px solid var(--line);
@@ -671,8 +634,8 @@
       <!-- LIVRO -->
       <section id="livro" aria-labelledby="livro-h">
         <div class="sec-head">
-          <h2 id="livro-h">O livro: Advaita Universalista</h2>
-          <p>O livro de Allan, agora para baixar aqui mesmo, em EPUB — o formato dos leitores digitais. Leia no celular, no tablet, no computador ou no e-reader, na ordem que quiser: cada capítulo se sustenta sozinho. E quem não tiver aplicativo leitor não fica de fora: o leitor embutido, logo abaixo do download, abre o livro direto nesta página.</p>
+          <h2 id="livro-h">Os livros</h2>
+          <p>Os dois livros de Allan, agora para baixar aqui mesmo, em EPUB — o formato dos leitores digitais. Leia no celular, no tablet, no computador ou no e-reader, na ordem que quiser: cada capítulo se sustenta sozinho. Baixe o arquivo e abra no aplicativo de leitura do seu aparelho: no celular, o próprio aparelho costuma oferecer um; no computador, qualquer leitor de EPUB serve.</p>
         </div>
         <div class="book-panel searchable" data-search="advaita universalista livro epub baixar deus nao dual nao-dualidade e-book ebook">
           <div class="book-grid">
@@ -700,30 +663,7 @@
               <div class="book-actions">
                 <a class="btn primary" href="advaita-universalista.epub" download="Advaita-Universalista-Allan-Cezar.epub">Baixar o EPUB do livro</a>
               </div>
-              <p class="book-file-note">É este EPUB: a versão final do livro, conferida arquivo por arquivo — 25 capítulos, abertura, fecho, glossário, cronologia e bibliografia, com a nota de autoria e os créditos da edição de 6 de dezembro de 2026. Para abrir o arquivo baixado, basta um aplicativo de leitura de e-books (no celular, o próprio aparelho costuma oferecer um; no computador, qualquer leitor de EPUB serve) — ou leia aqui mesmo, no leitor abaixo, sem instalar nada.</p>
-            </div>
-          </div>
-          <div class="reader-block">
-            <h4>Ler aqui mesmo, sem aplicativo</h4>
-            <p>Este leitor abre <strong>o mesmo arquivo EPUB</strong> do botão de download, direto no navegador. Escolha o capítulo no sumário, avance e volte com os botões (ou com as setas do teclado) e ajuste o tamanho da letra ao seu gosto.</p>
-            <button class="btn primary" type="button" id="reader-open">Abrir o leitor do livro</button>
-            <p class="reader-status" id="reader-status" role="status" aria-live="polite"></p>
-            <div class="reader-wrap" id="reader-wrap" hidden>
-              <div class="reader-toolbar">
-                <label for="reader-toc">Capítulo</label>
-                <select id="reader-toc" aria-label="Escolher capítulo"></select>
-                <div class="font-ctl" aria-label="Tamanho da fonte">
-                  <button type="button" id="font-down" aria-label="Diminuir a fonte">A−</button>
-                  <output id="font-out" for="font-down font-up">100%</output>
-                  <button type="button" id="font-up" aria-label="Aumentar a fonte">A+</button>
-                </div>
-              </div>
-              <div id="epub-viewer" aria-label="Leitor do livro Advaita Universalista"></div>
-              <div class="reader-nav">
-                <button class="btn" type="button" id="reader-prev">← Anterior</button>
-                <span class="reader-loc" id="reader-loc">Abrindo o livro…</span>
-                <button class="btn" type="button" id="reader-next">Próxima →</button>
-              </div>
+              <p class="book-file-note">É este EPUB: a versão final do livro, conferida arquivo por arquivo — 25 capítulos, abertura, fecho, glossário, cronologia e bibliografia, com a nota de autoria e os créditos da edição de 6 de dezembro de 2026. Para abrir o arquivo baixado, basta um aplicativo de leitura de e-books (no celular, o próprio aparelho costuma oferecer um; no computador, qualquer leitor de EPUB serve).</p>
             </div>
           </div>
           <div class="pix-row">
@@ -738,6 +678,54 @@
               <code class="pixcode" id="pix-advaita">00020126330014br.gov.bcb.pix0111150652118505204000053039865802BR5925ALLAN CEZAR JULIANI SANTA6011SERTAOZINHO62160512LIVROCONTRIB63040AE0</code>
               <button class="btn" type="button" data-copy-pix="pix-advaita">Copiar código Pix</button>
               <p class="copy-status" id="pix-copy-status" role="status" aria-live="polite"></p>
+              <p class="pix-note">Chave Pix do autor (CPF): <strong>150.652.118-50</strong> · Recebedor: Allan Cezar Juliani Santa Rossa, Sertãozinho/SP. Confira o nome do recebedor no app do seu banco antes de confirmar — é a sua garantia de que o Pix vai para a pessoa certa.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-panel searchable" data-search="consciencia antes do mundo livro epub baixar filosofia oriental misticismo comparado taoismo budismo terra pura advaita seicho-no-ie teosofia">
+          <div class="book-grid">
+            <div>
+              <h3>A Consciência Antes do Mundo</h3>
+              <p class="subtitle">Filosofia Oriental, Misticismo Comparado e a Pergunta pela Realidade · Allan Cezar Juliani Santa Rossa · Edição do autor, 2026</p>
+              <p>A pergunta que atravessa o livro é direta: <strong>e se a consciência vier antes do mundo</strong> — antes da matéria, antes do cérebro, antes do tempo medido? Allan percorre cinco tradições — taoísmo, budismo Mahayana e Terra Pura, Advaita Vedanta e Seicho-no-Ie — mais a teosofia, e testa o que cada uma diz sobre a consciência diante da ciência, da morte e da vida material concreta.</p>
+              <p>O livro fecha ligando a pergunta à segunda-feira de manhã: espiritualidade e dignidade material — e o apêndice traz um pequeno guia de práticas contemplativas. Cada capítulo se sustenta sozinho e pode ser lido em qualquer ordem.</p>
+              <ul class="book-parts">
+                <li><span class="bp-n">1</span><span><strong>Por que a filosofia oriental ainda importa</strong></span></li>
+                <li><span class="bp-n">2</span><span><strong>Taoísmo</strong> — o Tao, o Wu Wei e a arte de não forçar</span></li>
+                <li><span class="bp-n">3</span><span><strong>Budismo Mahayana</strong> — vacuidade, compaixão e o caminho do meio</span></li>
+                <li><span class="bp-n">4</span><span><strong>Terra Pura</strong> — fé, Nembutsu e a confiança que não é fuga</span></li>
+                <li><span class="bp-n">5</span><span><strong>Advaita Vedanta</strong> — o não dual e a pergunta “quem sou eu?”</span></li>
+                <li><span class="bp-n">6</span><span><strong>Seicho-no-Ie e Shinsokan</strong> — a mente que cria a forma</span></li>
+                <li><span class="bp-n">7</span><span><strong>Teosofia</strong> — a sabedoria antiga e a unidade das tradições</span></li>
+                <li><span class="bp-n">8</span><span><strong>Consciência e ciência</strong> — o que a filosofia oriental diz que a ciência ainda não explica</span></li>
+                <li><span class="bp-n">9</span><span><strong>Morte e continuidade da consciência</strong></span></li>
+                <li><span class="bp-n">10</span><span><strong>Viver com isso</strong> — espiritualidade e dignidade material</span></li>
+              </ul>
+              <div class="book-meta">
+                <span><strong>10</strong> capítulos</span>
+                <span><strong>± 13 mil</strong> palavras</span>
+                <span>EPUB 3 · <strong>43 KB</strong></span>
+                <span>Português</span>
+              </div>
+              <div class="book-actions">
+                <a class="btn primary" href="consciencia-antes-do-mundo.epub" download="A-Consciencia-Antes-do-Mundo-Allan-Cezar.epub">Baixar o EPUB do livro</a>
+              </div>
+              <p class="book-file-note">É este EPUB: a versão final do livro, com as 14 correções do checklist aplicadas e aprovadas pelo autor em 10 de dezembro de 2026 — 10 capítulos, introdução, fecho, apêndice e nota final — e validado pelo EPUBCheck oficial sem nenhum erro ou aviso. Para abrir o arquivo baixado, basta um aplicativo de leitura de e-books (no celular, o próprio aparelho costuma oferecer um; no computador, qualquer leitor de EPUB serve).</p>
+            </div>
+          </div>
+          <div class="pix-row">
+            <figure class="pix-qr">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcIAAAHCAQAAAABUY/ToAAAEAUlEQVR4nO2dS27kOAyGP44NZKkC6gA5iusGc6Q5U25gHyUHaEBeBpDBWVCUZfdsprsLVRWQi6BeH2wDBF+/pIjya7b89YsgBBlkkEGeyFWq3dYRFhmRGyBy2YRFREQuAOuI/3J83N0G+ZTkoKqqltTkZp9vojNDTXRT9i8mVVXNv3/NIL8POQIgMBRgE6aPK7oICAhK+jEqbKMulwFYLzB9POpug3xGcuzfpDIqfImaS63XIlNGBUBI+Q9dM8hvTFrF86bAJiLvBZYLMGmxhHaHawb58qTFoVr3pDICmwBDEctgt7EAgwrrtUBSYH3U3Qb5rORmzRasb8qUB7WYM32+qfyTAVZPeV2b9nrPGeR9yLGGFrMCpC/R5b3AUnOZAKBQ6AeSr/WcQd6PRDUPqnN7P2kBUml9/KD1ba4/BgbV+bWeM8j7kdhoaMo+JJryoDqnAiT1Vwyqs/8x5wofCtJNNYOqdV415vSusr/NWGwi4lCQB6s+lGtEslcWc5Kqt/U1g2FD7Rw+FGRnnsHwMVB1pVoFWcxpr2rxFD4UZGc1jWmpcWhOh2Ck/oWlMSusox4KsjcPO56ymjd1PzFvylCrpRQ+FGRnFmn26NOltgy1KMoAXmdHXxbk0bSZBZm+TaP1aruH1XgVPhRksz5HAV4/4yKru4/92NYURS4L8r/IoWpj0+fInrx0XkVYLoN6RPoS1c9YxxjkbqOr9aCsIKQy6vKuwLqJC/oZ09CmzxGWv8uD7jbIZySrID/NW+dNAFVqhaEw5W202LTchiKk37tmkN+LbFOhwkEb85bMurGmppE06qEgT3YYDfUNfj8kSvuMMWrqIM+29+y70trpqxaCMj5ZbGEpfChIt71xx1RVF+p9b5Crr/uIOrSOIA/WLysDDrJYrZF8it1Wo4UPBdmb+xA+f05Nsk+tAAK6KXbo9kEezHyouU9tydhn0sf1Q9GXBfmTnddT9z1Yr4TUhdYQun2QJ+ua+bklr7b+fq+uvdWPNWhBnqzut69z6m00ScM++9hE65bFTSD9qDsYp3x90N0G+Ywk5+HPfgxI2yHtC/O9V4vePsifSbmtInJLX+LnxNiGaW/J1qrl29FDy+Wxdxvkc5GdrlELoMN+xH0w7RPr2F8W5Nm6OXXnKtq6/D2N5X6TWfhQkG4j9fiquthDl/cvYZrbuVbrm8qkW1tiNJR6AshrPWeQ9yPP56BpPSfmgi632oMp61WF6mWCnYj2Ws8Z5P3ITi/bc5lrHT5ZtJGjj5Bixhjk0Xof8sK6Sh/7xtakXU0dM8Ygj2Zu0Q2EThtb9SC8dg3baz1nkPcjj31Zc5Bu5Aid/tFUj/ChIN1858b/tvhfC0EGGeQfIv8F8wzhnUp5WWsAAAAASUVORK5CYII=" alt="QR Code Pix de valor livre para Allan Cezar Juliani Santa Rossa" width="450" height="450" loading="lazy" />
+              <figcaption>Aponte a câmera do celular para o QR Code.</figcaption>
+            </figure>
+            <div>
+              <h4>Gostou? Colabore com o valor que quiser</h4>
+              <p>O download é <strong>gratuito</strong> e continua gratuito — sem cadastro e sem nada escondido atrás de pagamento. Se a leitura valer alguma coisa para você, você pode colaborar com o autor via Pix: o valor sugerido é <strong>R$ 9,90</strong>, ou <strong>qualquer valor</strong> que você quiser.</p>
+              <p style="margin-bottom:4px">Ou copie o código Pix copia e cola:</p>
+              <code class="pixcode" id="pix-consciencia">00020126330014br.gov.bcb.pix0111150652118505204000053039865802BR5925ALLAN CEZAR JULIANI SANTA6011SERTAOZINHO62160512LIVROCONTRIB63040AE0</code>
+              <button class="btn" type="button" data-copy-pix="pix-consciencia">Copiar código Pix</button>
+              <p class="copy-status" id="pix-copy-status-2" role="status" aria-live="polite"></p>
               <p class="pix-note">Chave Pix do autor (CPF): <strong>150.652.118-50</strong> · Recebedor: Allan Cezar Juliani Santa Rossa, Sertãozinho/SP. Confira o nome do recebedor no app do seu banco antes de confirmar — é a sua garantia de que o Pix vai para a pessoa certa.</p>
             </div>
           </div>
@@ -1161,10 +1149,11 @@ Amém.</p>
           } else { fallback(); }
         });
 
-        // Copiar o código Pix do livro
-        var pixBtn = document.querySelector('[data-copy-pix]');
-        var pixStatus = document.getElementById('pix-copy-status');
-        if (pixBtn && pixStatus) {
+        // Copiar o código Pix de cada livro (um botão por livro, cada um com sua linha de status)
+        Array.prototype.forEach.call(document.querySelectorAll('[data-copy-pix]'), function (pixBtn) {
+          var pixRow = pixBtn.closest ? pixBtn.closest('.pix-row') : null;
+          var pixStatus = pixRow ? pixRow.querySelector('.copy-status') : document.getElementById('pix-copy-status');
+          if (!pixStatus) return;
           pixBtn.addEventListener('click', function () {
             var codeEl = document.getElementById(pixBtn.getAttribute('data-copy-pix'));
             var code = codeEl ? codeEl.textContent.trim() : '';
@@ -1183,7 +1172,7 @@ Amém.</p>
               navigator.clipboard.writeText(code).then(done, fallback);
             } else { fallback(); }
           });
-        }
+        });
 
         // Busca simples: filtra os cartões pelo título, texto e palavras-chave
         var input = document.getElementById('busca');
@@ -1485,148 +1474,6 @@ Amém.</p>
         document.addEventListener('visibilitychange', function () {
           // mantém o áudio; apenas redesenha ao voltar
           if (!document.hidden && playing && !rafId) draw();
-        });
-      })();
-    </script>
-    <script>
-      (function () {
-        var openBtn = document.getElementById('reader-open');
-        var wrap = document.getElementById('reader-wrap');
-        var statusEl = document.getElementById('reader-status');
-        var tocSel = document.getElementById('reader-toc');
-        var locEl = document.getElementById('reader-loc');
-        var prevBtn = document.getElementById('reader-prev');
-        var nextBtn = document.getElementById('reader-next');
-        var fontDown = document.getElementById('font-down');
-        var fontUp = document.getElementById('font-up');
-        var fontOut = document.getElementById('font-out');
-        if (!openBtn || !wrap) return;
-
-        var started = false, book = null, rendition = null, fontSize = 100;
-
-        function setStatus(msg) { if (statusEl) statusEl.textContent = msg || ''; }
-
-        function applyFont() {
-          if (fontOut) fontOut.textContent = fontSize + '%';
-          if (rendition) { try { rendition.themes.fontSize(fontSize + '%'); } catch (e) {} }
-        }
-        fontDown.addEventListener('click', function () { fontSize = Math.max(70, fontSize - 10); applyFont(); });
-        fontUp.addEventListener('click', function () { fontSize = Math.min(170, fontSize + 10); applyFont(); });
-
-        function flattenToc(items, depth, out) {
-          (items || []).forEach(function (it) {
-            out.push({ label: (depth ? '— ' : '') + (it.label || '').trim(), href: it.href });
-            if (it.subitems && it.subitems.length) flattenToc(it.subitems, depth + 1, out);
-          });
-          return out;
-        }
-
-        openBtn.addEventListener('click', function () {
-          wrap.hidden = false;
-          openBtn.hidden = true;
-          if (started) { wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-          started = true;
-          if (typeof ePub === 'undefined') {
-            setStatus('O leitor não carregou neste navegador (a biblioteca de leitura não respondeu). O download do EPUB, logo acima, continua funcionando normalmente.');
-            locEl.textContent = 'Leitor indisponível — use o download.';
-            return;
-          }
-          setStatus('Carregando o livro…');
-          try {
-            book = ePub('advaita-universalista.epub');
-            rendition = book.renderTo('epub-viewer', {
-              width: '100%',
-              height: '100%',
-              flow: 'paginated',
-              manager: 'default',
-              spread: 'none'
-            });
-            try {
-              rendition.themes.default({
-                body: { 'font-family': 'Spectral, Georgia, serif !important', color: '#241c10 !important', background: '#fffdf6 !important', 'line-height': '1.65 !important' },
-                p: { 'line-height': '1.65 !important' },
-                a: { color: '#8a5f14 !important' }
-              });
-            } catch (e) {}
-            applyFont();
-
-            rendition.display().then(function () { setStatus(''); }).catch(function () {
-              setStatus('Não foi possível abrir o livro no leitor. O download do EPUB, logo acima, continua funcionando.');
-            });
-
-            book.loaded.navigation.then(function (toc) {
-              var flat = flattenToc(toc.toc, 0, []);
-              tocSel.innerHTML = '';
-              flat.forEach(function (item) {
-                var opt = document.createElement('option');
-                opt.value = item.href; opt.textContent = item.label;
-                tocSel.appendChild(opt);
-              });
-              if (!flat.length) {
-                var opt2 = document.createElement('option');
-                opt2.textContent = 'Sumário indisponível — use Anterior/Próxima';
-                tocSel.appendChild(opt2);
-              }
-            }).catch(function () {});
-
-            try {
-              book.ready.then(function () { return book.locations.generate(1024); }).catch(function () {});
-            } catch (e) {}
-
-            rendition.on('relocated', function (location) {
-              if (!location || !location.start) return;
-              var pct = '';
-              try {
-                if (book.locations && book.locations.length()) {
-                  pct = ' · ' + Math.round(location.start.percentage * 100) + '% do livro';
-                }
-              } catch (e) {}
-              var chapter = '';
-              try {
-                var sel = tocSel.options[tocSel.selectedIndex];
-                // procura o capítulo correspondente ao href atual
-                for (var i = 0; i < tocSel.options.length; i++) {
-                  if (location.start.href && tocSel.options[i].value &&
-                      location.start.href.indexOf(tocSel.options[i].value.split('#')[0]) !== -1) {
-                    chapter = tocSel.options[i].textContent.replace(/^—\s*/, '');
-                  }
-                }
-                if (!chapter && sel) chapter = sel.textContent.replace(/^—\s*/, '');
-              } catch (e) {}
-              locEl.textContent = (chapter ? chapter : 'Leitura') + pct;
-              prevBtn.disabled = !!location.atStart;
-              nextBtn.disabled = !!location.atEnd;
-            });
-
-            rendition.on('keyup', function (e) {
-              if (e.key === 'ArrowRight') rendition.next();
-              if (e.key === 'ArrowLeft') rendition.prev();
-            });
-          } catch (err) {
-            setStatus('Não foi possível abrir o livro no leitor. O download do EPUB, logo acima, continua funcionando.');
-            locEl.textContent = 'Leitor indisponível — use o download.';
-          }
-        });
-
-        tocSel.addEventListener('change', function () {
-          if (rendition && tocSel.value) rendition.display(tocSel.value);
-        });
-        prevBtn.addEventListener('click', function () { if (rendition) rendition.prev(); });
-        nextBtn.addEventListener('click', function () { if (rendition) rendition.next(); });
-
-        document.addEventListener('keyup', function (e) {
-          if (!rendition || wrap.hidden) return;
-          var tag = (document.activeElement && document.activeElement.tagName) || '';
-          if (tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
-          if (e.key === 'ArrowRight') rendition.next();
-          if (e.key === 'ArrowLeft') rendition.prev();
-        });
-
-        var resizeT = null;
-        window.addEventListener('resize', function () {
-          if (!rendition || wrap.hidden) return;
-          if (resizeT) clearTimeout(resizeT);
-          resizeT = setTimeout(function () { try { rendition.resize(); } catch (e) {} }, 200);
         });
       })();
     </script>
