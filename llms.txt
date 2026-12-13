@@ -22,7 +22,7 @@
 
 ## Capítulos do Advaita Universalista (leitura na página)
 
-- [Abertura](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-abertura): Quarenta anos atravessando tradições: o método da pinça e a tese do livro.
+- [Abertura](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-abertura): Anos atravessando tradições: o método da pinça e a tese do livro.
 - [Capítulo 1 — Upanishads: Tat Tvam Asi — tu és Aquilo](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-01): O diálogo de Uddalaka e Shvetaketu e a frase-raiz do não dualismo: Tat Tvam Asi, tu és Aquilo.
 - [Capítulo 2 — Bhagavad Gita: o campo e o conhecedor do campo](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-02): Krishna distingue o campo e o conhecedor do campo — e aponta que o conhecedor é um só em todos os corpos.
 - [Capítulo 3 — Shankara e o Advaita Vedanta: o véu de maya](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-03): Shankara, maya e a serpente que some quando se vê a corda: o Advaita Vedanta em sua forma clássica.
@@ -48,7 +48,7 @@
 - [Capítulo 23 — Guru Nanak e o Ik Onkar: o Um é](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-23): Guru Nanak e o Ik Onkar: o Um é, e o Um está em todos — o sikhismo e sua unidade cantada.
 - [Capítulo 24 — Taniguchi: só Deus existe](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-24): Masaharu Taniguchi e a Seicho-no-Ie: só Deus existe, e o homem é filho de Deus.
 - [Capítulo 25 — Shinsokan e a leitura espiritual das escrituras](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-25): O Shinsokan e a leitura espiritual das escrituras: contemplar a imagem divina já realizada.
-- [Fecho](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-fecho): Vinte e cinco capítulos depois: o que se repetiu — e a prática do “nós”.
+- [Fecho](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-fecho): Vinte e cinco capítulos depois: o que se repetiu — e a prática da não separação.
 - [Glossário](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-glossario): Os termos do livro, um a um, em linguagem direta.
 - [Cronologia](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cronologia): A linha do tempo das tradições e vozes colhidas no livro.
 - [Bibliografia](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-bibliografia): As fontes de cada fragmento, edição por edição.
