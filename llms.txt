@@ -8,6 +8,7 @@
 - [Leituras](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#leituras): textos de estudo com áudio, como "O Bhagavad Gita, sem peso", "Wesak: a lua que guarda o silêncio do Desperto" e "A não dualidade nas Escrituras cristãs".
 - [Ken Wilber — o Einstein da consciência e o mapa de tudo](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#wilber): seção própria e especial sobre Ken Wilber e a psicologia integral — o mapa AQAL e os quatro quadrantes na linguagem densa dele e em linguagem simples, ensinamento prático, livros mais populares no Brasil, vídeos e citações.
 - [Os livros](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#livro): os dois livros do autor para baixar em EPUB, com contribuição voluntária via Pix.
+- [Advaita Universalista — capítulo por capítulo](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita): o livro inteiro para ler na página, abertura, 25 capítulos, fecho, glossário, cronologia e bibliografia, cada capítulo com áudio narrado e endereço próprio; leitura gratuita, colaboração espontânea via Pix, sem valor sugerido.
 - [Práticas & orações](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#praticas): práticas e orações para o cotidiano.
 - [Sons neurais](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#sons): gerador binaural gratuito no navegador, com batimento de 7,83 Hz, frequências Solfeggio, ruídos e camadas combináveis, sem promessas médicas.
 - [Vídeos & escutas indicados](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#videos): vídeos e áudios recomendados pelo autor.
@@ -18,6 +19,40 @@
 
 - [Advaita Universalista — Fragmentos de um Deus não dual](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#livro): antologia comentada sobre a intuição do Uno nas tradições, para baixar em EPUB na página, com colaboração espontânea via Pix, sem valor fixo.
 - [A Consciência Antes do Mundo — Filosofia Oriental, Misticismo Comparado e a Pergunta pela Realidade](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#livro): filosofia oriental e misticismo comparado, para baixar em EPUB na página, com colaboração voluntária via Pix.
+
+## Capítulos do Advaita Universalista (leitura na página)
+
+- [Abertura](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-abertura): Quarenta anos atravessando tradições: o método da pinça e a tese do livro.
+- [Capítulo 1 — Upanishads: Tat Tvam Asi — tu és Aquilo](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-01): O diálogo de Uddalaka e Shvetaketu e a frase-raiz do não dualismo: Tat Tvam Asi, tu és Aquilo.
+- [Capítulo 2 — Bhagavad Gita: o campo e o conhecedor do campo](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-02): Krishna distingue o campo e o conhecedor do campo — e aponta que o conhecedor é um só em todos os corpos.
+- [Capítulo 3 — Shankara e o Advaita Vedanta: o véu de maya](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-03): Shankara, maya e a serpente que some quando se vê a corda: o Advaita Vedanta em sua forma clássica.
+- [Capítulo 4 — Madhyamaka: o vazio que não divide](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-04): Nagarjuna e a vacuidade: nada existe sozinho, por isso nada está separado — sem confundir vazio com Brahman.
+- [Capítulo 5 — Zen: a mente que não se agarra](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-05): O zen e a mente que não se agarra: a mente de Buda não é conquistada, é desimpedida.
+- [Capítulo 6 — Shinran e o Nembutsu: o outro poder](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-06): Shinran e o Nembutsu: o Nome não se conquista por mérito, recebe-se — relação com Amida, não identidade.
+- [Capítulo 7 — Taoísmo: o Tao que não se nomeia](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-07): O Tao Te Ching e o Tao que não se nomeia: a unidade que precede os opostos sem anulá-los.
+- [Capítulo 8 — Shaivismo da Caxemira: a consciência que se reconhece](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-08): O Shaivismo da Caxemira: a consciência que se reconhece a si mesma em tudo o que aparece.
+- [Capítulo 9 — O Shema e Isaías: o Senhor é Um](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-09): O Shema e Isaías: ouve, o Senhor é Um — o monoteísmo hebraico e seus fragmentos não duais.
+- [Capítulo 10 — João, Paulo e Atos: permanecer, habitar, viver nele](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-10): João, Paulo e Atos: permanecer, habitar e viver nele — a unidade cristã dita por dentro.
+- [Capítulo 11 — O Evangelho de Tomé e os gnósticos: o Reino dentro de vós](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-11): O Evangelho de Tomé e os gnósticos: o Reino está dentro e fora de vós, porque dentro e fora são um.
+- [Capítulo 12 — Dionísio e Eckhart: a teologia negativa](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-12): Dionísio e Mestre Eckhart: a teologia negativa, onde Deus se diz melhor no silêncio do que na palavra.
+- [Capítulo 13 — Nicolau de Cusa e Angelus Silesius: a coincidência dos opostos](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-13): Nicolau de Cusa e Angelus Silesius: a coincidência dos opostos e a rosa que floresce sem porquê.
+- [Capítulo 14 — A Cabala e o Ein Sof: o Infinito sem fim](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-14): A Cabala e o Ein Sof: o Infinito que se contrai para o mundo existir — sem ser confundido com Brahman.
+- [Capítulo 15 — O Alcorão: Hallaj, Rumi e Ibn Arabi — o Eu que se revela](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-15): Hallaj, Rumi e Ibn Arabi: o Eu que se revela no sufismo — para onde te voltares, lá está a face de Deus.
+- [Capítulo 16 — Heráclito e Parmênides: o fogo e o Ser](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-16): Heráclito e Parmênides: o rio que muda e o Ser que permanece, reconciliados sem apagar nenhum dos dois.
+- [Capítulo 17 — Plotino: o Uno além do ser](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-17): Plotino e o Uno além do ser: tudo procede do Uno e tudo a ele retorna.
+- [Capítulo 18 — Spinoza: Deus ou a Natureza](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-18): Spinoza: Deus ou a Natureza — uma só substância, e tu és ela se expressando.
+- [Capítulo 19 — Os transcendentalistas: Emerson e Thoreau](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-19): Emerson e Thoreau: os transcendentalistas americanos e o olho transparente que vê tudo.
+- [Capítulo 20 — Ramana Maharshi: quem sou eu?](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-20): Ramana Maharshi e a pergunta 'quem sou eu?': o perguntador some na própria pergunta.
+- [Capítulo 21 — Nisargadatta Maharaj: eu sou Aquilo](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-21): Nisargadatta Maharaj: o 'eu sou' antes de ser isto ou aquilo — eu sou Aquilo.
+- [Capítulo 22 — Krishnamurti: o observador é o observado](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-22): Krishnamurti: o observador é o observado, e ver isso dissolve o conflito.
+- [Capítulo 23 — Guru Nanak e o Ik Onkar: o Um é](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-23): Guru Nanak e o Ik Onkar: o Um é, e o Um está em todos — o sikhismo e sua unidade cantada.
+- [Capítulo 24 — Taniguchi: só Deus existe](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-24): Masaharu Taniguchi e a Seicho-no-Ie: só Deus existe, e o homem é filho de Deus.
+- [Capítulo 25 — Shinsokan e a leitura espiritual das escrituras](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-25): O Shinsokan e a leitura espiritual das escrituras: contemplar a imagem divina já realizada.
+- [Fecho](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-fecho): Vinte e cinco capítulos depois: o que se repetiu — e a prática do “nós”.
+- [Glossário](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-glossario): Os termos do livro, um a um, em linguagem direta.
+- [Cronologia](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cronologia): A linha do tempo das tradições e vozes colhidas no livro.
+- [Bibliografia](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-bibliografia): As fontes de cada fragmento, edição por edição.
+- [Sobre o autor e nota de autoria](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-autor): Quem é Allan — e como os blocos autorais foram escritos.
 
 ## Documentos do acervo (para baixar na seção do acervo)
 
