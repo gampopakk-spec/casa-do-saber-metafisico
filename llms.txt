@@ -1,6 +1,6 @@
 # Casa do Saber Metafísico
 
-> Página de Allan Cezar Juliani Santa Rossa, escritor teórico independente de Sertãozinho (SP), reunindo histórias e parábolas, leituras, práticas e orações, um gerador de sons neurais, vídeos indicados e o acervo de documentos do seu grupo de WhatsApp, em torno da não dualidade, da filosofia oriental e da espiritualidade comparada — Seicho-no-Ie e Shinsokan, budismo Mahayana e Terra Pura, Advaita Vedanta, taoísmo e teosofia, sem sensacionalismo e sem nenhuma tradição tratada como dona da verdade.
+> Página de Allan C. J. S. Rossa, escritor teórico independente da minha cidade (SP), reunindo histórias e parábolas, leituras, práticas e orações, um gerador de sons neurais, vídeos indicados e o acervo de documentos do seu grupo de WhatsApp, em torno da não dualidade, da filosofia oriental e da espiritualidade comparada — Seicho-no-Ie e Shinsokan, budismo Mahayana e Terra Pura, Advaita Vedanta, taoísmo e teosofia, sem sensacionalismo e sem nenhuma tradição tratada como dona da verdade.
 
 ## Seções da página
 
@@ -13,7 +13,7 @@
 - [Sons neurais](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#sons): gerador binaural gratuito no navegador, com batimento de 7,83 Hz, frequências Solfeggio, ruídos e camadas combináveis, sem promessas médicas.
 - [Vídeos & escutas indicados](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#videos): vídeos e áudios recomendados pelo autor.
 - [O acervo do grupo](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#acervo): documentos que circularam no grupo, para baixar em PDF e PowerPoint.
-- [Sobre a Casa e quem a mantém](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#sobre): quem é Allan Cezar Juliani Santa Rossa e o percurso por trás da Casa, com QR Code Pix de contribuição voluntária, sem valor definido.
+- [Sobre a Casa e quem a mantém](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#sobre): quem é Allan C. J. S. Rossa e o percurso por trás da Casa, com QR Code Pix de contribuição voluntária, sem valor definido.
 
 ## Livros
 
@@ -72,4 +72,4 @@
 
 ## Autor
 
-Allan Cezar Juliani Santa Rossa, escritor teórico independente, de Sertãozinho (SP), membro da Sociedade Teosófica desde 2001.
+Allan C. J. S. Rossa, escritor teórico independente, da minha cidade (SP), membro da Sociedade Teosófica desde 2001.
