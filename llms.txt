@@ -8,7 +8,7 @@
 - [Leituras](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#leituras): textos de estudo com áudio, como "O Bhagavad Gita, sem peso", "Wesak: a lua que guarda o silêncio do Desperto" e "A não dualidade nas Escrituras cristãs".
 - [Ken Wilber — o Einstein da consciência e o mapa de tudo](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#wilber): seção própria e especial sobre Ken Wilber e a psicologia integral — o mapa AQAL e os quatro quadrantes na linguagem densa dele e em linguagem simples, ensinamento prático, livros mais populares no Brasil, vídeos e citações.
 - [Os livros](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#livro): os dois livros do autor para baixar em EPUB, com contribuição voluntária via Pix.
-- [Advaita Universalista — capítulo por capítulo](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita): o livro inteiro para ler na página, abertura, 25 capítulos, fecho, glossário, cronologia e bibliografia, cada capítulo com áudio narrado e endereço próprio; leitura gratuita, colaboração espontânea via Pix, sem valor sugerido.
+- [Advaita Universalista — capítulo por capítulo](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita): o livro inteiro para ler na página, abertura, 26 capítulos, fecho, glossário, cronologia e bibliografia, cada capítulo com áudio narrado e endereço próprio; leitura gratuita, colaboração espontânea via Pix, sem valor sugerido.
 - [Práticas & orações](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#praticas): práticas e orações para o cotidiano.
 - [Sons neurais](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#sons): gerador binaural gratuito no navegador, com batimento de 7,83 Hz, frequências Solfeggio, ruídos e camadas combináveis, sem promessas médicas.
 - [Vídeos & escutas indicados](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#videos): vídeos e áudios recomendados pelo autor.
@@ -48,6 +48,7 @@
 - [Capítulo 23 — Guru Nanak e o Ik Onkar: o Um é](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-23): Guru Nanak e o Ik Onkar: o Um é, e o Um está em todos — o sikhismo e sua unidade cantada.
 - [Capítulo 24 — Taniguchi: só Deus existe](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-24): Masaharu Taniguchi e a Seicho-no-Ie: só Deus existe, e o homem é filho de Deus.
 - [Capítulo 25 — Shinsokan e a leitura espiritual das escrituras](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-25): O Shinsokan e a leitura espiritual das escrituras: contemplar a imagem divina já realizada.
+- [Capítulo 26 — O Uno e os Muitos: por que o não dualismo não é paganismo](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-26): Paganismo conta deuses; o não dualismo pergunta o que a realidade é.
 - [Fecho](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-fecho): Vinte e cinco capítulos depois: o que se repetiu — e a prática da não separação.
 - [Glossário](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-glossario): Os termos do livro, um a um, em linguagem direta.
 - [Cronologia](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cronologia): A linha do tempo das tradições e vozes colhidas no livro.
