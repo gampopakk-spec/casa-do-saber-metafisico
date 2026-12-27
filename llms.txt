@@ -48,8 +48,9 @@
 - [Capítulo 23 — Guru Nanak e o Ik Onkar: o Um é](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-23): Guru Nanak e o Ik Onkar: o Um é, e o Um está em todos — o sikhismo e sua unidade cantada.
 - [Capítulo 24 — Taniguchi: só Deus existe](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-24): Masaharu Taniguchi e a Seicho-no-Ie: só Deus existe, e o homem é filho de Deus.
 - [Capítulo 25 — Shinsokan e a leitura espiritual das escrituras](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-25): O Shinsokan e a leitura espiritual das escrituras: contemplar a imagem divina já realizada.
-- [Capítulo 26 — O Uno e os Muitos: por que o não dualismo não é paganismo](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-26): Paganismo conta deuses; o não dualismo pergunta o que a realidade é.
-- [Fecho](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-fecho): Vinte e cinco capítulos depois: o que se repetiu — e a prática da não separação.
+- [Capítulo 26 — Axé: o Um que circula em tudo](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-26): O axé circula, e circular é o seu modo de ser um: ninguém existe sozinho.
+- [Capítulo 27 — O Uno e os Muitos: por que o não dualismo não é paganismo](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cap-27): Paganismo conta deuses; o não dualismo pergunta o que a realidade é.
+- [Fecho](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-fecho): Vinte e sete capítulos depois: o que se repetiu — e a prática da não separação.
 - [Glossário](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-glossario): Os termos do livro, um a um, em linguagem direta.
 - [Cronologia](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-cronologia): A linha do tempo das tradições e vozes colhidas no livro.
 - [Bibliografia](https://gampopakk-spec.github.io/casa-do-saber-metafisico/#advaita-bibliografia): As fontes de cada fragmento, edição por edição.
@@ -57,6 +58,7 @@
 
 ## Documentos do acervo (para baixar na seção do acervo)
 
+- Yoga Vasishtha (versão curta clássica, traduzida para o português)
 - O Aroma Sagrado
 - Um Guia Prático para Colaboração com IA
 - Bioenergética
